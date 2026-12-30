@@ -8,8 +8,11 @@ A light, cozy farming and story game set in Kampung Kenanga, an Indonesian villa
 
 Open `dist/index.html` in a browser. It is one file with no server and no install. Progress saves in that browser.
 
-- **Phone:** tap to walk, talk and use things. Tap several plots in a row to queue the work.
-- **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story.
+- **Phone and tablet:** joystick to walk, the red button to use whatever is nearby. Tapping a place, person or plot also works, and so does holding a finger on the ground.
+- **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
+- **Weekly events:** morning market, night watch, kite contest, gamelan practice. The calendar on the wall at home lists the week.
+- **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
+- **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
 
 ## One look for everything
