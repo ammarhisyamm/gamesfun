@@ -10,12 +10,17 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 
 - **Phone and tablet:** joystick to walk, the red button to use whatever is nearby. Tapping a place, person or plot also works, and so does holding a finger on the ground.
 - **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
-- **Weekly events:** morning market, night watch, kite contest, gamelan practice. The calendar on the wall at home lists the week.
+- **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
+- **Places:** the village, Eyang's house, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
 - **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
 - **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
 
 ## One look for everything
+
+![The beach](docs/pantai.png)
+
+![The temple forest](docs/candi.png)
 
 ![Characters](docs/characters.png)
 
@@ -26,7 +31,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/palette.mjs` | The shared colours |
 | `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
 | `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
-| `tools/world.mjs` | Village map and the inside of the house |
+| `tools/world.mjs`, `places.mjs` | Village map and house interior; beach and temple forest |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 
