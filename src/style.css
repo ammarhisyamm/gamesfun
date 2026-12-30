@@ -77,3 +77,6 @@ body:has(#talk:not([hidden])) #toasts,body:has(#modal:not([hidden])) #toasts{top
 .pole{display:grid;grid-template-columns:200px 1fr;gap:0 16px;align-items:center}.pole .mast{grid-row:1/4;height:calc(100dvh - 150px);margin:0}.pole .btn{justify-self:center}
 #laga .top{top:max(8px,env(safe-area-inset-top));left:56%;width:min(420px,52vw)}#laga .btn{left:auto;right:max(24px,env(safe-area-inset-right));margin:0;bottom:max(20px,env(safe-area-inset-bottom))}}
 @media (max-height:500px){canvas.map{width:62%!important;margin-inline:auto;display:block}}
+.skor{display:flex;gap:6px;justify-content:center;margin:.4em 0}.skor i{width:16px;height:16px;background:#33233c33;border:2px solid #33233c}.skor .ya{background:#8cc23f}.skor .tak{background:#e2544a}
+.mahkota{position:relative;height:110px;width:min(240px,80%);margin:0 auto 10px}.mahkota i{position:absolute;width:22px;height:22px;margin:-11px;border:2px dashed #33233c66;border-radius:50%}.mahkota .on{border:3px solid #33233c}
+.pad.bunga{border-radius:50%}

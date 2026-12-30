@@ -21,6 +21,7 @@ export const CAST = {
   hasan:  { skin: 'tan', hair: 'grey', style: 'short', hat: 'peci', top: m('white', -.1), skirt: m('green', -.3, (p, n, [u, v]) => (u * 14 % 1 < .16 || v * 9 % 1 < .16) ? 1 : 0), len: .1, mustache: 1, old: 1, s: 1 },
   togar:  { skin: 'tan', hair: 'hair', style: 'short', hat: 'ikat', top: m('stone', -1.4), legs: m('hair', .6), apron: m('wood', .3), beard: 1, brows: 1, s: 1.08 },
   // the people you meet when you take the minibus
+  rukmi:  { skin: 'skin', hair: 'grey', style: 'konde', top: m('violet', .2, kawung('violet', .3)), skirt: m('hair', .4, parang('hair', .3)), len: .1, sash: m('pink'), scarf: m('cream', 0), flower: 'gold', old: 1, s: .97 },
   seno:   { skin: 'skin', hair: 'hair', style: 'short', hat: 'blangkon', top: m('red', -.5, lurik('red', 'hair', .2)), skirt: m('wood', 0, parang('wood', .3)), len: .1, glasses: 1, sash: m('gold'), s: 1.04 },
   mei:    { skin: 'skin', hair: 'hair', style: 'bob', top: m('cream', .2), skirt: m('red', -.2), len: .3, glasses: 1, scarf: m('red', .2), pin: 'gold' },
   asep:   { skin: 'tan', hair: 'hair', style: 'short', hat: 'ikat', top: m('blue', .3, lurik('blue', 'cream', .24)), legs: m('stone', -.8), scarf: m('cream'), mustache: 1, s: 1.02 },

@@ -2,6 +2,7 @@
 // Handy axes: u = x - y (screen right), v = x + y (screen down). 1 tile = 32x16 px.
 import { Mesh, mat, render, noise, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
+import { petak, jerami, gerobak, gudang, para, lebah } from './kebun.mjs';
 import { streetD, paver, hedge, halte, rambu, ayunan } from './jalan.mjs';
 const { X } = G, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const W = 1408, H = 1024, OX = 704, OY = 40, ZS = 19.5959;
@@ -77,6 +78,7 @@ export function village(opt = {}) {
   at(14.2, 11.5, m => G.lincak(m, 1.2)); blocks.push([14.2, 11.5, 15.4, 12.1]);
   // scarecrow with a caping
   at(23.4, 12.6, m => { m.grp().cyl([0, 0, 0], [0, 0, 1.4], .05, .05, X.wood); m.cyl([-.55, 0, 1], [.55, 0, 1], .05, .05, X.wood); m.grp().box(-.25, -.08, .55, .25, .1, 1.1, X.red); m.grp().ell(0, 0, 1.35, .2, .18, .2, X.weaveB); m.grp().cyl([0, 0, 1.45], [0, 0, 1.75], .42, .02, X.weave, { u: 14 }); }, .2);
+  for (const [x, y, w, d, k] of BEDS) at(x, y, (m, r) => petak(m, r, w, d, k), [-.1, -.1, w + .1, d + .1]); at(27.4, 11.2, m => jerami(m), .8); at(46.4, 38.6, m => jerami(m, .9), .75); at(47.4, 34.8, m => gerobak(m), .85, .3); at(54.4, 25, m => para(m, 2.6, 'violet'), [0, 0, 2.6, 1]); at(58, 27, (m, r) => gudang(m, r, { wall: X.weave, roof: X.thatch, door: X.blue }), [-.1, -.1, 3.1, 2.5]);
   if (opt.fest) { for (const [x, y, c] of [[25.6, 25, 'red'], [24.8, 29.2, 'gold'], [27.6, 33, 'red'], [32.4, 33.2, 'gold'], [35.4, 29.8, 'red'], [35.2, 25, 'gold'], [31, 60.8, 'red'], [35.4, 61.6, 'gold']]) at(x, y, m => G.umbul(m, c), .1);
     at(20.6, 28.4, m => G.wayangScreen(m), [0, -.15, 4, .15]); at(23.5, 31.8, m => { m.grp().box(-1, -.6, 0, 1, .6, .4, X.wood, X.red); m.push(0, 0, .4, 0, .8); G.tumpeng(m); m.pop(); }, [-1, -.6, 1, .6]); at(26.2, 31.8, m => { m.grp().box(-1.3, -.7, 0, 1.3, .7, .05, X.weave); });
     const pts = [[25.6, 25, 2.4], [30, 28, 3.3], [35.2, 25, 2.4], [30, 28, 3.3], [32.4, 33.2, 2.4], [30, 28, 3.3], [24.8, 29.2, 2.4]]; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; M.grp(); let p = a; for (let k = 1; k <= 8; k++) { const t = k / 8, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - Math.sin(t * Math.PI) * .5]; M.cyl(p, q, .02, .02, X.dark, { u: 4 }); if (k % 2) { M.ell(q[0], q[1], q[2] - .16, .13, .13, .14, mat(['red', 'gold', 'pink'][k % 3], null, { glow: 3 }), { u: 8, v: 6 }); M.lights.push([q[0], q[1], q[2] - 1, .9]); } p = q; } } }
@@ -91,7 +93,8 @@ export function village(opt = {}) {
   return { meshes: [g, M], blocks, lights: M.lights };
 }
 // clear ground kept free of random plants: buildings, talking spots, gathering spots
-const KEEP = [[19, 38.6, 32, 45.8], [19.2, 48.4, 32, 57.6], [34.6, 48.4, 47.6, 57.6], [37.6, 29.6, 43.8, 36], [43, 42, 47.5, 46], [12, 20, 21, 28.5], [20, 27, 25.5, 33], [28, 17.5, 36, 24], [7, 31, 14, 38.5], [35, 38.6, 39.4, 42], [30, 61, 36, 64.5], [44, 11.5, 52, 19.5], [51, 15, 57, 22.5], [14, 11, 24, 21], [52, 43, 55, 48], [13, 10.5, 17, 18], [25, 18, 29, 24], [24, 22, 36, 35]];
+const BEDS = [[25.2, 14.6, 3, 1.3, 'sayur'], [30.4, 13.6, 3, 1.3, ['kuning', 'mawar']], [6.4, 38.8, 3, 1.4, 'sayur'], [10.6, 38.8, 3, 1.4, ['mawar', 'putih']], [44.2, 33.4, 2.4, 1.4, 'labu'], [48.6, 22.8, 3, 1.4, ['biru', 'ungu']], [50.4, 25.2, 3, 1.4, ['ungu', 'putih']], [52.2, 27.8, 3, 1.4, ['biru', 'kuning']], [47, 26.4, 2.4, 1.4, 'sayur'], [21.4, 46, 3, .9, ['kuning', 'merahjambu']], [26, 46, 3, .9, ['putih', 'mawar']]];
+const KEEP = [...BEDS.map(([x, y, w, d]) => [x - .5, y - .5, x + w + .5, y + d + .5]), [26.4, 10.2, 28.6, 12.4], [45.4, 33.8, 48.6, 39.6], [54, 24.6, 57.4, 26.4], [57.6, 26.6, 61.4, 29.8], [19, 38.6, 32, 45.8], [19.2, 48.4, 32, 57.6], [34.6, 48.4, 47.6, 57.6], [37.6, 29.6, 43.8, 36], [43, 42, 47.5, 46], [12, 20, 21, 28.5], [20, 27, 25.5, 33], [28, 17.5, 36, 24], [7, 31, 14, 38.5], [35, 38.6, 39.4, 42], [30, 61, 36, 64.5], [44, 11.5, 52, 19.5], [51, 15, 57, 22.5], [14, 11, 24, 21], [52, 43, 55, 48], [13, 10.5, 17, 18], [25, 18, 29, 24], [24, 22, 36, 35]];
 export function navGrid(blocks) { const N = 184, off = -10, out = new Uint8Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = off + (i + .5) / 2, y = off + (j + .5) / 2, u = x - y, v = x + y; const br = (x > 38 && x < 43.9 && y > 22.6 && y < 24) || (x > 53.4 && x < 57.7 && y > 44.9 && y < 46.4); let h = br ? 0 : height(x, y), b = (!br && (waterD(x, y) < .15)) || Math.abs(u) > 41 || v < 8 || v > 118 || inR(x, y, SAWAH) && 0; if (paddy(x, y) && !bund(x, y)) b = 1; if (x > 13 && x < 19 && y > 21 && y < 27) h = .4; else if (x >= 19 && x < 19.6 && y > 23 && y < 25 || y >= 27 && y < 27.6 && x > 15 && x < 17) h = .2;
     for (const q of blocks) if (x > q[0] - .24 && y > q[1] - .24 && x < q[2] + .24 && y < q[3] + .24) { b = 1; break; } out[j * N + i] = b ? 255 : Math.round((h + 1) * 40); } return { N, off, data: out }; }
 

@@ -22,6 +22,10 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
 - **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
 - **Four seasons:** seven days each, with their own colours, weather and crops. Winter brings mountain snow.
+- **Grandpa's secret:** a mystery in five chapters. Eight clues can be found in any order, each at its own place, hour or weather. Your decision leads to one of four endings, one of them hidden.
+- **Heart scenes:** forty short scenes that start by themselves when hearts, place, hour and weather fit. The villagers menu hints at the next one. Choices are remembered in later scenes.
+- **Festival year:** flower festival, beach festival, fireworks, harvest, autumn music, snow, Christmas and New Year's Eve, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
+- **Chance meetings:** fourteen small encounters that depend on weather, season and hour.
 - **Hearts:** every villager has their own hearts, favourite gifts and birthday. Four of them (Tari, Ayu, Bayu, Umar) can be dated and married.
 - **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
 - **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
@@ -53,6 +57,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and temple forest; Simpang Kenanga; home farm, city and tea valley; roads and minibus |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
 | `src/desa.js`, `src/hidup.js`, `src/jauh.js` | Places, routines, villagers, seasons, crops, recipes, events |
+| `src/babad.js`, `src/babad_run.js` | Grandpa's secret, heart scenes, festivals, chance meetings: the text, and what runs it |
 | `src/kota.js` | Shops, horse, contests, dating, wedding, TV (merged into `game.js` when building) |
 | `src/jelajah.js` | Building at home, the minibus, the city and the valley (merged into `game.js` when building) |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
