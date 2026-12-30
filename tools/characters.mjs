@@ -20,6 +20,12 @@ export const CAST = {
   bayu:   { skin: 'tan', hair: 'wood', style: 'messy', top: m('green', 0, lurik('green', 'gold', .22)), legs: m('wood', -.4), sash: m('red', 0, kawung('red', .22)), scarf: m('red'), s: 1.03 },
   hasan:  { skin: 'tan', hair: 'grey', style: 'short', hat: 'peci', top: m('white', -.1), skirt: m('green', -.3, (p, n, [u, v]) => (u * 14 % 1 < .16 || v * 9 % 1 < .16) ? 1 : 0), len: .1, mustache: 1, old: 1, s: 1 },
   togar:  { skin: 'tan', hair: 'hair', style: 'short', hat: 'ikat', top: m('stone', -1.4), legs: m('hair', .6), apron: m('wood', .3), beard: 1, brows: 1, s: 1.08 },
+  // the people you meet when you take the minibus
+  seno:   { skin: 'skin', hair: 'hair', style: 'short', hat: 'blangkon', top: m('red', -.5, lurik('red', 'hair', .2)), skirt: m('wood', 0, parang('wood', .3)), len: .1, glasses: 1, sash: m('gold'), s: 1.04 },
+  mei:    { skin: 'skin', hair: 'hair', style: 'bob', top: m('cream', .2), skirt: m('red', -.2), len: .3, glasses: 1, scarf: m('red', .2), pin: 'gold' },
+  asep:   { skin: 'tan', hair: 'hair', style: 'short', hat: 'ikat', top: m('blue', .3, lurik('blue', 'cream', .24)), legs: m('stone', -.8), scarf: m('cream'), mustache: 1, s: 1.02 },
+  euis:   { skin: 'tan', hair: 'hair', style: 'braid', hat: 'caping', top: m('green', .3), skirt: m('pink', -.3, kawung('pink', .26)), len: .1, scarf: m('gold', 0, kawung('gold', .22, 'red')) },
+  dadang: { skin: 'tan', hair: 'grey', style: 'short', hat: 'peci', top: m('white', -.3), legs: m('green', -.8), scarf: m('green', 0, kawung('green', .24)), beard: 1, old: 1, s: .98 },
   // the little garden helpers that step out of the wayang screen
   puna:   { kid: 1, skin: 'cream', hair: 'hair', style: 'konde', top: m('gold', 0, kawung('gold', .2, 'red')), skirt: m('red', 0, kawung('red', .24)), len: .2, brows: 1, s: .62 },
 };

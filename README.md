@@ -2,7 +2,9 @@
 
 A light, cozy farming and story game set in Kampung Kenanga, an Indonesian village. Come home to Eyang Sari, wake up Grandpa's garden, make friends, and bring back *Sedekah Bumi*, the village harvest thanksgiving.
 
-![The village](docs/village.png)
+![The home farm with every upgrade](docs/lahan-3.png)
+
+![The village and its crossroads](docs/village.png)
 
 ## Play
 
@@ -11,9 +13,12 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Phone and tablet:** joystick to walk, the red button to use whatever is nearby. Tapping a place, person or plot also works, and so does holding a finger on the ground.
 - **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
 - **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
-- **Places:** the village, Eyang's house, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
+- **Home farm:** Eyang's house, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (two steps), more garden (two steps) and bamboo spouts that water it.
+- **Minibus:** from the stop at the crossroads to Kota Cakra (bookshop, bakery, clothes, herb shop, theatre, ferris wheel) and Lembah Teh (tea picking, hot spring, tea house, lake). It also carries parcels.
+- **Stories you decide:** three side stories end the way you choose, and the choice changes routines, events and prices.
+- **Places:** the village, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
 - **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu and stones in the temple forest. The map in the menu explains each one, shows who is there and takes you there.
-- **Village life:** thirteen villagers follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
+- **Village life:** eighteen people follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
 - **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
 - **Four seasons:** seven days each, with their own colours, weather and crops. Winter brings mountain snow.
@@ -25,6 +30,10 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - Indonesian and English, switchable at any time.
 
 ## One look for everything
+
+![Kota Cakra](docs/kota.png)
+
+![Lembah Teh](docs/gunung.png)
 
 ![The beach](docs/pantai.png)
 
@@ -41,10 +50,11 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/palette.mjs` | The shared colours |
 | `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
 | `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
-| `tools/world.mjs`, `places.mjs`, `town.mjs` | Village map and house interior; beach and temple forest; Simpang Kenanga |
+| `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and temple forest; Simpang Kenanga; home farm, city and tea valley; roads and minibus |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
-| `src/desa.js`, `src/hidup.js` | Places, routines, villagers, seasons, crops, recipes, events |
+| `src/desa.js`, `src/hidup.js`, `src/jauh.js` | Places, routines, villagers, seasons, crops, recipes, events |
 | `src/kota.js` | Shops, horse, contests, dating, wedding, TV (merged into `game.js` when building) |
+| `src/jelajah.js` | Building at home, the minibus, the city and the valley (merged into `game.js` when building) |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 
 ## Change it
