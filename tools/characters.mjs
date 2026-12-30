@@ -30,6 +30,8 @@ export const CAST = {
   // the little garden helpers that step out of the wayang screen
   rangga: { skin: 'skin', hair: 'hair', style: 'quiff', top: m('cream', .1), legs: m('blue', -.8), apron: m('red', 0, lurik('red', 'cream', .24)), brows: 1, s: 1.02 },
   damar:  { skin: 'tan', hair: 'hair', style: 'wavy', top: m('white', -.2), legs: m('wood', -.4), apron: m('weave', .2), glasses: 1, s: 1.04 },
+  // what women wear for prayer
+  mukena: { skin: 'skin', hair: 'hair', style: 'hijab', hijab: m('cream', .5), top: m('cream', .3), skirt: m('cream', .2, (p, n, [u, v]) => v < .08 ? ['pink', .6] : 0), len: .02 },
   // people who work and stroll in the city
   wati:   { skin: 'skin', hair: 'hair', style: 'hijab', hijab: m('gold', .2), top: m('roof', .3), skirt: m('hair', .8), len: .06, scarf: m('red') },
   lukman: { skin: 'tan', hair: 'hair', style: 'short', top: m('blue', -.4), legs: m('hair', .5), glasses: 1, scarf: m('gold', 0, (p, n, [u]) => (u * 9 % 1) < .5 ? ['red', 0] : 0), s: 1.03 },
@@ -46,23 +48,30 @@ export const PEMAIN = /^(sekar|bima)[bcd]?$/;
 // SIZE: overall height next to doors. TALL: body stretch. HEAD: head size. HZ: where the head sits.
 export const SIZE = .82, TALL = 1.1, HEAD = .83, HZ = 1.27;
 export function person(c, dir = 0, pose = {}) {
+  if (c.hat == 'caping' && (pose.lie || pose.ruku || pose.sujud)) c = { ...c, hat: 0 };
+  const low = pose.sit || pose.sila || pose.sujud, D = pose.sujud ? .2 : low ? .44 : 0, wrap = c.skirt || c.legs; // folded legs: the body sinks by D
   const M = new Mesh(), S = (c.s || 1) * SIZE, w = pose.w || 0, bob = Math.abs(w) * .05; M.push(0, 0, 0, dir, S); const sk = m(c.skin), hz = 1.18 + bob, f = X.woodD;
   // legs
   if (pose.ride) for (const s of [-1, 1]) { M.grp(); M.cyl([s * .1, .02, .46], [s * .3, .2, .36], .12, .1, c.skirt || c.legs, { u: 9 }); M.cyl([s * .3, .2, .36], [s * .33, .1, .06], .085, .07, sk, { u: 8 }); M.ell(s * .33, .15, .03, .08, .13, .06, f, { u: 8, v: 5 }); }
+  else if (pose.sit) for (const s of [-1, 1]) { M.grp(); const cloth = c.skirt && c.len <= .3; M.cyl([s * .11, -.02, .1], [s * .15, .36, .07], .15, .125, wrap, { u: 9 }); M.cyl([s * .15, .37, .06], [s * .14, .4, -.33], cloth ? .125 : .09, cloth ? .125 : .075, cloth || !c.shorts && !c.skirt ? wrap : sk, { u: 8 }); M.ell(s * .14, .46, -.38, .1, .15, .07, f, { u: 8, v: 5 }); }
+  else if (pose.sila) { M.grp(); if (c.skirt) M.ell(0, .14, .09, .4, .34, .12, wrap, { u: 16, v: 8 }); for (const s of [-1, 1]) { if (!c.skirt) M.cyl([s * .12, .02, .11], [s * .36, .22, .1], .13, .11, wrap, { u: 8 }); M.grp().cyl([s * .34, .24, .09], [-s * .06, .38, .07], .09, .07, c.skirt ? wrap : c.shorts ? sk : wrap, { u: 7 }); M.ell(-s * .12, .38, .06, .11, .08, .06, sk, { u: 7, v: 5 }); } }
+  else if (pose.sujud) { M.grp().ell(0, -.06, .36, .27, .25, .22, wrap, { u: 14, v: 9 }); for (const s of [-1, 1]) { M.cyl([s * .12, -.02, .34], [s * .13, .1, .1], .15, .13, wrap, { u: 8 }); M.cyl([s * .13, .1, .09], [s * .13, -.32, .08], .11, .09, wrap, { u: 8 }); M.ell(s * .13, -.4, .08, .08, .08, .08, sk, { u: 7, v: 5 }); } }
   else for (const s of [-1, 1]) { M.grp(); const y = s * w * .2, lift = Math.max(0, s * w) * .08; if (c.skirt) M.ell(s * .12, .06 + y * .8, .06 + lift, .1, .15, .07, f, { u: 8, v: 5 }); else { M.cyl([s * .13, y, .08 + lift], [s * .12, 0, .42], .085, .11, c.shorts ? sk : c.legs, { u: 8 }); if (c.shorts) M.cyl([s * .125, y * .5, .24], [s * .11, 0, .5], .14, .14, c.legs, { u: 9 }); M.ell(s * .13, .05 + y, .06 + lift, .1, .15, .07, f, { u: 8, v: 5 }); } }
+  if (pose.ruku) M.grp().ell(0, -.03, .56, .25, .22, .2, wrap, { u: 14, v: 9 });
+  const n0 = M.t.length;
   // body
-  M.grp(); if (c.skirt && !pose.ride) { M.cyl([0, 0, c.len > .3 ? .24 : .07], [0, 0, .58 + bob], c.len > .3 ? .33 : .29, .225, c.skirt, { u: 16 }); if (c.len > .3) for (const s of [-1, 1]) M.cyl([s * .11, w * s * .1, .08], [s * .11, 0, .34], .075, .085, sk, { u: 7 }); }
+  M.grp(); if (c.skirt && !pose.ride && !low) { M.cyl([0, 0, c.len > .3 ? .24 : .07], [0, 0, .58 + bob], c.len > .3 ? .33 : .29, .225, c.skirt, { u: 16 }); if (c.len > .3) for (const s of [-1, 1]) M.cyl([s * .11, w * s * .1, .08], [s * .11, 0, .34], .075, .085, sk, { u: 7 }); }
   M.grp(); M.cyl([0, 0, .44 + bob], [0, 0, .9 + bob], .245, .17, c.top, { u: 16 }); M.ell(0, 0, .88 + bob, .19, .16, .1, c.top);
   if (c.sash) { M.grp(); M.cyl([0, 0, .5 + bob], [0, 0, .6 + bob], .265, .25, c.sash, { u: 14 }); }
-  if (c.apron) { M.grp(); const a = i => (i / 6 - .5) * 1.9; for (let i = 0; i < 6; i++) { const q = (i, z, r) => [Math.sin(a(i)) * r, Math.cos(a(i)) * r, z + bob]; M.quad(q(i, .16, .32), q(i + 1, .16, .32), q(i + 1, .72, .235), q(i, .72, .235), c.apron, [Math.sin(a(i + .5)), Math.cos(a(i + .5)), .1]); } }
-  if (c.coat) { M.grp(); for (const s of [-1, 1]) { const q = (a, z, r) => [Math.sin(a) * r, Math.cos(a) * r, z + bob]; for (let i = 0; i < 7; i++) { const a = s * (.28 + i * .42), b = s * (.28 + (i + 1) * .42); M.quad(q(a, .2, .34), q(b, .2, .34), q(b, .6, .26), q(a, .6, .26), c.coat, [Math.sin((a + b) / 2), Math.cos((a + b) / 2), .1]); } } }
+  if (c.apron) { M.grp(); const lo = low ? .5 : .16; const a = i => (i / 6 - .5) * 1.9; for (let i = 0; i < 6; i++) { const q = (i, z, r) => [Math.sin(a(i)) * r, Math.cos(a(i)) * r, z + bob]; M.quad(q(i, lo, .32), q(i + 1, lo, .32), q(i + 1, .72, .235), q(i, .72, .235), c.apron, [Math.sin(a(i + .5)), Math.cos(a(i + .5)), .1]); } }
+  if (c.coat) { M.grp(); const lo = low ? .5 : .2; for (const s of [-1, 1]) { const q = (a, z, r) => [Math.sin(a) * r, Math.cos(a) * r, z + bob]; for (let i = 0; i < 7; i++) { const a = s * (.28 + i * .42), b = s * (.28 + (i + 1) * .42); M.quad(q(a, lo, .34), q(b, lo, .34), q(b, .6, .26), q(a, .6, .26), c.coat, [Math.sin((a + b) / 2), Math.cos((a + b) / 2), .1]); } } }
   // arms
-  for (const s of [-1, 1]) { M.grp(); const sw = -s * w * .22, up = (pose.arm || 0), hx = s * (.3 - .12 * up), hy = sw + .05 + .3 * up, h = .5 + bob + .32 * up; M.cyl([s * .19, 0, .84 + bob], [s * .28, (sw + hy) * .4, (h + .84 + bob) / 2], .085, .085, c.top, { u: 8 }); M.cyl([s * .28, (sw + hy) * .4, (h + .84 + bob) / 2], [hx, hy, h], .08, .065, c.shorts || c.len > .3 ? sk : c.top, { u: 8 }); M.ell(hx, hy, h, .075, .075, .075, sk, { u: 8, v: 6 }); }
+  for (const s of [-1, 1]) { M.grp(); const sw = -s * w * .22, up = (pose.arm || 0), hx = s * (.3 - .12 * up), hy = pose.sit || pose.sila ? .27 : pose.ruku ? .22 : pose.sujud ? .3 : sw + .05 + .3 * up, h = pose.sit || pose.sila ? .57 : pose.ruku ? .42 : pose.sujud ? .95 : .5 + bob + .32 * up; M.cyl([s * .19, 0, .84 + bob], [s * .28, (sw + hy) * .4, (h + .84 + bob) / 2], .085, .085, c.top, { u: 8 }); M.cyl([s * .28, (sw + hy) * .4, (h + .84 + bob) / 2], [hx, hy, h], .08, .065, c.shorts || c.len > .3 ? sk : c.top, { u: 8 }); M.ell(hx, hy, h, .075, .075, .075, sk, { u: 8, v: 6 }); }
   if (pose.t) { M.grp(); const z = .82 + bob; if (pose.t == 'cangkul') { M.cyl([0, .1, z - .2], [0, .78, z + (pose.arm > .7 ? .4 : -.35)], .035, .035, X.bambooY, { u: 5 }); M.box(-.13, .74, z + (pose.arm > .7 ? .3 : -.6), .13, .82, z + (pose.arm > .7 ? .55 : -.33), X.grey); } else if (pose.t == 'kapak') { const u = pose.arm > .7; M.cyl([0, .1, z - .2], [0, .66, z + (u ? .5 : -.3)], .035, .035, X.wood, { u: 5 }); M.box(-.05, .52, z + (u ? .42 : -.46), .05, .8, z + (u ? .66 : -.2), X.grey); } else if (pose.t == 'gembor') { M.cyl([0, .38, z - .12], [0, .38, z + .12], .15, .14, X.blue, { u: 10 }); M.cyl([0, .48, z - .05], [0, .74, z + .08], .035, .05, X.blue, { u: 6 }); } }
   if (c.scarf) { M.grp(); M.cyl([0, 0, .86 + bob], [0, 0, .98 + bob], .22, .17, c.scarf, { u: 12 }); M.box(.06, .13, .55 + bob, .2, .2, .9 + bob, c.scarf); }
-  for (const t of M.t) for (const p of [t.a, t.b, t.c]) p[2] *= TALL;
+  M.t.forEach((t, i) => { for (const p of [t.a, t.b, t.c]) p[2] = low && i < n0 ? p[2] : p[2] * TALL - D * S; });
   // head
-  const hy = HZ + bob * TALL; M.grp().cyl([0, 0, hy - .32], [0, 0, hy - .16], .075, .07, sk, { u: 8 }); M.push(0, 0, hy - hz * HEAD, 0, HEAD); M.grp(); const hh = c.style == 'hijab'; M.ell(0, 0, hz + .02, .37, .345, .35, mat(c.skin, (p, n) => [c.skin, n[2] < -.62 ? 1 : n[0] * .75 - n[1] * .35 + (n[2] < 0 ? -n[2] * .3 : 0) > .62 ? 2 : 3, 1], { noshade: 1 }), { u: 22, v: 16 }); if (!hh) for (const s of [-1, 1]) M.ell(s * .365, -.02, hz - .04, .06, .07, .09, sk, { u: 8, v: 6 });
+  const hy = HZ + bob * TALL - D; M.grp().cyl([0, 0, hy - .32], [0, 0, hy - .16], .075, .07, sk, { u: 8 }); M.push(0, 0, hy - hz * HEAD, 0, HEAD); M.grp(); const hh = c.style == 'hijab'; M.ell(0, 0, hz + .02, .37, .345, .35, mat(c.skin, (p, n) => [c.skin, n[2] < -.62 ? 1 : n[0] * .75 - n[1] * .35 + (n[2] < 0 ? -n[2] * .3 : 0) > .62 ? 2 : 3, 1], { noshade: 1 }), { u: 22, v: 16 }); if (!hh) for (const s of [-1, 1]) M.ell(s * .365, -.02, hz - .04, .06, .07, .09, sk, { u: 8, v: 6 });
   const H = m(c.hair, 0, (p, n, uv, l) => (hash(Math.floor((Math.atan2(l[0], l[1])) * 7), 3) - .5) * 1.1 + (n[2] > .55 && n[2] < .8 ? .8 : 0)); M.grp();
   const cap = (front, low = -.25) => { M.ell(0, -.05, hz + .06, .405, .375, .375, H, { u: 24, v: 14, lo: .32 }); M.ell(0, -.13, hz, .4, .3, .37, H, { u: 20, v: 14, lo: low * 2 }); for (let i = -3; i <= 3; i++) M.ell(i * .1, .27 - Math.abs(i) * .035, hz + .27 - (front ? Math.abs(i) * .02 : 0), .085, .085, .085, H, { u: 7, v: 6 }); };
   if (c.style == 'pony') { cap(1); M.grp(); M.ell(.0, -.42, hz + .2, .12, .12, .12, X.gold, { u: 8, v: 6 }); M.ell(0, -.52, hz + .02, .15, .14, .26, H); M.ell(0, -.55, hz - .22, .1, .1, .16, H); for (const s of [-1, 1]) M.ell(s * .34, .1, hz - .02, .06, .09, .2, H, { u: 7, v: 6 }); }
@@ -80,7 +89,12 @@ export function person(c, dir = 0, pose = {}) {
   if (c.hat == 'peci') { M.grp(); M.cyl([0, -.04, hz + .14], [0, -.05, hz + .46], .385, .34, m('hair', -.2), { u: 24, cap: m('hair', .4) }); }
   if (c.hat == 'ikat') { M.grp(); const b = m('red', 0, kawung('red', .2)); M.cyl([0, -.03, hz + .1], [0, -.04, hz + .24], .425, .41, b, { u: 22, open: 1 }); M.cyl([.1, -.42, hz + .16], [.2, -.6, hz + .02], .07, .02, b, { u: 6 }); }
   if (c.hat == 'blangkon') { M.grp(); const b = m('wood', -.5, kawung('wood', .2, 'weave')); M.ell(0, -.04, hz + .1, .425, .4, .36, b, { u: 22, v: 12, lo: .16 }); M.cyl([0, -.03, hz + .1], [0, -.03, hz + .2], .43, .425, m('wood', .8), { u: 20, open: 1 }); M.ell(0, -.44, hz + .12, .12, .1, .12, b, { u: 10, v: 8 }); }
-  M.pop(); M.pop(); return { M, hz: hy * S, S: S * HEAD, dir };
+  M.pop(); M.pop();
+  // bowing and lying are the same body, turned about its left-right axis
+  let post = null; if (pose.ruku || pose.sujud || pose.lie) { const th = pose.lie ? -PI / 2 : pose.ruku ? 1.42 : 1.95, C0 = Math.cos(th), S0 = Math.sin(th), cd = Math.cos(dir), sd = Math.sin(dir), pv = pose.lie ? 0 : (pose.ruku ? .52 : .32) * S;
+    const turn = (v, nrm) => { const xl = v[0] * cd + v[1] * sd, yl = -v[0] * sd + v[1] * cd, z = v[2] - (nrm ? 0 : pv); if (!nrm && !pose.lie && z < 0) return v; const y2 = yl * C0 + z * S0 + (nrm || !pose.lie ? 0 : .72 * S), z2 = -yl * S0 + z * C0 + (nrm ? 0 : pose.lie ? .2 * S : pv); return [xl * cd - y2 * sd, xl * sd + y2 * cd, z2]; };
+    M.t.forEach((t, i) => { if (!pose.lie && i < n0) return; for (const k of ['a', 'b', 'c']) t[k] = turn(t[k]); for (const k of ['na', 'nb', 'nc']) t[k] = turn(t[k], 1); }); post = turn; }
+  return { M, hz: hy * S, S: S * HEAD, dir, post };
 }
 const proj = (v, p) => { const k = Math.SQRT1_2 * v.S; return [(p[0] - p[1]) * k, (p[0] + p[1]) * k * Math.sin(v.e) - p[2] * v.S * Math.cos(v.e)]; };
 // faces are painted on top in smooth little shapes, in texels
@@ -88,9 +102,11 @@ const blob = (o, x, y, rx, ry, r, l, f) => { for (let j = Math.floor(y - ry); j 
 const arc = (o, x, y, w, bend, th, r, l) => { for (let i = -20; i <= 20; i++) { const t = i / 20; blob(o, x + t * w, y + bend * (1 - t * t), th * (1 - .35 * t * t), th * (1 - .35 * t * t), r, l); } };
 export const CW = 36, CH = 46, CY = 40;
 const HV = { ...VIEW, S: VIEW.S * R };
-export function sprite(c, d, pose) { const dir = d * PI / 4, P = person(c, dir, pose), o = render(P.M, { w: CW, h: CH, ox: CW / 2, oy: CY, sres: 60, frame: false, ao: .3, soft: .03 }), X0 = CW * R / 2, Y0 = CY * R;
+// sitting on a bench hangs the feet below the seat, so that picture has more room underneath
+export const cyOf = pose => pose.sit ? 32 : CY;
+export function sprite(c, d, pose) { const CY = cyOf(pose); const dir = d * PI / 4, P = person(c, dir, pose), o = render(P.M, { w: CW, h: CH, ox: CW / 2, oy: CY, sres: 60, frame: false, ao: .3, soft: .03 }), X0 = CW * R / 2, Y0 = CY * R;
   const at = (a, k = .35) => { const r = k * P.S, q = dir + PI / 2 + a; return [Math.cos(q) * r, Math.sin(q) * r]; }, view = PI / 4; // camera azimuth 45deg
-  const spot = (a, dz, k) => { const [x, y] = at(a, k), [X, Y] = proj(HV, [x, y, P.hz + dz * P.S]); return [X + X0, Y + Y0, Math.cos(dir + PI / 2 + a - view)]; };
+  const spot = (a, dz, k) => { const [x, y] = at(a, k), v3 = [x, y, P.hz + dz * P.S], [X, Y] = proj(HV, P.post ? P.post(v3) : v3); return [X + X0, Y + Y0, pose.lie ? .62 : pose.ruku || pose.sujud ? -1 : Math.cos(dir + PI / 2 + a - view)]; };
   for (const s of [-1, 1]) { const [bx, by, bv] = spot(-s * .74, -.15); if (bv > .3) blob(o, bx, by, 1.9 * Math.max(.5, bv), 1.1, c.skin == 'tan' ? 'roof' : 'pink', 3);
     const [x, y, vis] = spot(-s * .42, -.04); if (vis < .25) continue; const w = .75 + 1 * vis; if (pose.blink) { arc(o, x, y + .8, w, .9, .6, 'hair', .5); } else { blob(o, x, y, w, 2.7, 'hair', 0); if (vis > .5) { blob(o, x - .5, y - 1.1, .75, .8, 'cream', 4); blob(o, x + .2, y + 1.3, .8, .7, 'wood', 1.5); } }
     if (c.brows || c.old) arc(o, x, y - 4.1, w + .4, -.5, .6, c.hair == 'grey' ? 'grey' : 'hair', c.hair == 'grey' ? 1.5 : .5);
