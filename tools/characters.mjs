@@ -30,6 +30,13 @@ export const CAST = {
   // the little garden helpers that step out of the wayang screen
   rangga: { skin: 'skin', hair: 'hair', style: 'quiff', top: m('cream', .1), legs: m('blue', -.8), apron: m('red', 0, lurik('red', 'cream', .24)), brows: 1, s: 1.02 },
   damar:  { skin: 'tan', hair: 'hair', style: 'wavy', top: m('white', -.2), legs: m('wood', -.4), apron: m('weave', .2), glasses: 1, s: 1.04 },
+  // people who work and stroll in the city
+  wati:   { skin: 'skin', hair: 'hair', style: 'hijab', hijab: m('gold', .2), top: m('roof', .3), skirt: m('hair', .8), len: .06, scarf: m('red') },
+  lukman: { skin: 'tan', hair: 'hair', style: 'short', top: m('blue', -.4), legs: m('hair', .5), glasses: 1, scarf: m('gold', 0, (p, n, [u]) => (u * 9 % 1) < .5 ? ['red', 0] : 0), s: 1.03 },
+  sari:   { skin: 'skin', hair: 'wood', style: 'braid', top: m('white'), legs: m('blue', -1), apron: m('green', .3), pin: 'gold' },
+  rina:   { skin: 'tan', hair: 'hair', style: 'hijab', hijab: m('blue', .5), top: m('white', -.1), skirt: m('stone', -.8), len: .2, sash: m('blue') },
+  yoga:   { skin: 'skin', hair: 'hair', style: 'messy', top: m('lime', -.5, (p, n, uv, l) => l[2] > .6 && l[2] < .72 ? ['cream', 0] : 0), legs: m('blue', -.9), s: 1.03 },
+  caca:   { kid: 1, skin: 'skin', hair: 'hair', style: 'bob', top: m('pink', .2), skirt: m('gold', .1), len: .3, pin: 'red', s: .78 },
   puna:   { kid: 1, skin: 'cream', hair: 'hair', style: 'konde', top: m('gold', 0, kawung('gold', .2, 'red')), skirt: m('red', 0, kawung('red', .24)), len: .2, brows: 1, s: .62 },
 };
 // what the village barber can do: the player, with three more haircuts each

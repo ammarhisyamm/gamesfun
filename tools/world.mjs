@@ -3,6 +3,7 @@
 import { Mesh, mat, render, noise, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
 import { petak, jerami, gerobak, gudang, para, lebah, tiangcukur } from './kebun.mjs';
+import * as Q from './benda.mjs';
 import { streetD, paver, hedge, halte, rambu, ayunan } from './jalan.mjs';
 const { X } = G, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const W = 1408, H = 1024, OX = 704, OY = 40, ZS = 19.5959;
@@ -90,6 +91,7 @@ export function village(opt = {}) {
     else at(x, y, (m, q) => a < .11 ? G.bush(m, q, 'leaf', .9) : a < .19 ? G.bush(m, q, 'leaf', 1, { flower: .22 }) : a < .25 ? G.bush(m, q, 'lime', .8) : a < .73 ? (m.push(0, 0, 0, 0, .72), G.flowers(m, q, a < .45 ? 'pink' : a < .64 ? 'gold' : 'violet', 7), m.pop()) : a < .8 ? G.rock(m, q) : (G.grassTuft(m, q), m.push(.3, .2), G.grassTuft(m, q, 'lime'), m.pop()), a < .25 ? .35 : a >= .73 && a < .8 ? .3 : 0); }
   // the notice board in the square
   at(34, 27.4, m => { for (const s of [-1, 1]) m.grp().cyl([s * .85, 0, 0], [s * .85, 0, 1.75], .07, .06, X.wood, { u: 6 }); m.grp().box(-.95, -.05, .6, .95, .06, 1.55, X.plankH); m.grp(); G.tier(m, [-1.15, -.4, 1.15, .45], 1.6, [-.9, -.02, .9, .02], 1.95); for (const [a, z, c, w, h] of [[-.6, .98, 'cream', .42, .42], [-.08, 1.08, 'weave', .36, .34], [.44, .94, 'cream', .46, .48], [-.2, .72, 'gold', .3, .24]]) { m.grp().box(a - w / 2, .06, z - h / 2 + .06, a + w / 2, .09, z + h / 2 + .06, mat(c)); m.ell(a, .1, z + h / 2, .04, .03, .04, X.red, { u: 5, v: 4 }); } }, [-.95, -.2, .95, .2]);
+  at(21.2, 24.4, m => Q.bingkai(m), [-.8, -.1, .8, .15]);
   return { meshes: [g, M], blocks, lights: M.lights };
 }
 // clear ground kept free of random plants: buildings, talking spots, gathering spots

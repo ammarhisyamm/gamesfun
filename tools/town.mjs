@@ -3,6 +3,8 @@
 import { mat, noise, rng, hash } from './render.mjs';
 import * as G from './models.mjs';
 import { paver } from './jalan.mjs';
+import { hedge as hedge0 } from './jalan.mjs';
+import * as Q from './benda.mjs';
 import { petak, payung, gerobak, lebah, pergola, jerami } from './kebun.mjs';
 import { line, wob, uv, fleck, grass, ground, builder, nav } from './places.mjs';
 const { X } = G, PI = Math.PI, fr = v => v - Math.floor(v), W8 = mat('white'), WP = mat('white', p => (hash(p[0] * 9 | 0, p[1] * 9 | 0, p[2] * 9 | 0) - .5) * .3);
@@ -49,13 +51,16 @@ function simpang() { const { M, blocks, at } = builder(town);
   const put = (u, v, f, w, d, a) => { const [cx, cy] = uv(u, v), x = cx - w / 2, y = cy - d / 2; at(x, y, f, [-.1, -.1, w + .1, d + .1]); return [x, y]; };
   put(17, 31, toko, 5, 4); put(-17, 31, klinik, 5, 4); put(-1, 18, masjid, 7, 7); put(21, 60, pandai, 4.6, 3.8); put(-21, 59, kandang, 6.4, 3.4);
   at(22.5, 22.5, (m, r) => { m.grp().cyl([0, 0, 0], [0, 0, .4], 1.15, 1.1, X.stone, { u: 20 }); m.push(0, 0, .35); G.tree(m, r, 'pink', 1.15); m.pop(); }, 1.05);
-  for (const [u, v] of [[9, 41.5], [-8, 41.5], [28, 43.6], [-6.6, 32.5], [7.4, 33], [-24, 48], [12, 53], [-10, 55.5]]) at(...uv(u, v), m => G.lamp(m), .15);
+  for (const [u, v] of [[9, 41.5], [-8, 41.5], [28, 43.6], [-6.6, 32.5], [7.4, 33], [-24, 48], [12, 53], [-12.8, 56.6]]) at(...uv(u, v), m => G.lamp(m), .15);
   at(...uv(6.5, 50.4), m => G.lincak(m, 1.7), [0, 0, 1.7, .6]); at(...uv(-7.5, 50), m => G.lincak(m, 1.5), [0, 0, 1.5, .6]); at(...uv(10, 28), m => G.sepeda(m), [-.3, -.2, 1.4, .2]); for (const [u, v, c] of [[12, 37.5, 'red'], [11, 36.6, 'gold']]) at(...uv(u, v), m => G.crate(m, c), .35);
   for (const [u, v, c] of [[-13, 38.6, 'pink'], [-20.5, 38.6, 'cream'], [-5, 29.4, 'cream'], [4.5, 29.2, 'pink'], [14, 38.8, 'gold']]) at(...uv(u, v), (m, r) => G.potted(m, r, c), .2);
   // herb plots behind the clinic, the mosque garden, the shop's own beds, a food corner by the plaza and sunflowers inside the track
   const bed = (u, v, w, d, k, q) => put(u, v, (m, r) => petak(m, r, w, d, k, q), w, d);
-  for (const b of [[-19, 13, 3.4, 1.5, 'sayur'], [-14.6, 16.4, 3.4, 1.5, ['putih', 'kuning']], [-22.6, 18.4, 3, 1.5, ['ungu', 'biru']], [-10.6, 30, 2.4, 1.3, ['putih', 'ungu']], [-9.4, 37, 2.6, 1.2, ['kuning', 'mawar']], [10.6, 10.4, 3.4, 1.5, ['mawar', 'putih']], [15.2, 13.2, 3.4, 1.5, ['merahjambu', 'kuning']], [19.6, 16.6, 3, 1.5, 'stroberi'], [5.4, 35.4, 2.4, 1.2, ['mawar', 'kuning']], [25.2, 37, 2.6, 1.3, 'sayur'], [-15, 57, 2.4, 1.2, ['biru', 'putih']], [-9.4, 57.4, 2.4, 1.2, ['merahjambu', 'putih']], [6, 55.6, 2.4, 1.2, ['ungu', 'kuning']], [-8.6, 66.4, 3.2, 1.4, 'matahari', { sx: .8 }], [9.6, 78, 3.2, 1.4, 'matahari', { sx: .8 }], [-11.6, 75, 2.4, 1.3, 'labu'], [13.4, 69, 2.4, 1.3, 'labu']]) bed(...b);
-  for (const [u, v, r] of [[-11.6, 50, 'red'], [-14.8, 53, 'blue'], [14.6, 51, 'gold']]) at(...uv(u, v), m => payung(m, r), .8); at(...uv(-7.4, 53.4), m => gerobak(m), .85, .3); at(...uv(-24.6, 25), m => lebah(m), .4); at(...uv(-25.4, 27), m => lebah(m, 'blue'), .4); at(...uv(24.4, 24.4), (m, r) => pergola(m, r, 3.2), 0); { const [x, y] = uv(24.4, 24.4); for (const i of [.05, 3.15]) for (const j of [0, 1.5]) blocks.push([x + i - .1, y + j - .1, x + i + .1, y + j + .1]); }
+  for (const b of [[-18.4, 12, 3.6, 1.4, 'sayur'], [-20.2, 13.8, 3.6, 1.4, ['putih', 'kuning']], [-22, 15.6, 3.6, 1.4, ['ungu', 'biru']], [10.6, 10.4, 3.4, 1.5, ['mawar', 'putih']], [14.6, 14.4, 3.4, 1.5, ['merahjambu', 'kuning']], [18.6, 18.4, 3.4, 1.5, 'stroberi']]) bed(...b);
+  for (const [u, v, n] of [[-9.6, 41.2, 3], [6.6, 41.2, 3], [19, 41.8, 3]]) at(...uv(u, v), m => hedge0(m, n), [0, -.2, n, .2]);
+  // a reading corner, a chess table and a goal for the village kids
+  { const [x, y] = uv(-8, 54); at(x - 1.3, y - .6, m => Q.lapakBaca(m), [-.1, -.1, 2.7, .6]); } at(...uv(9.6, 53.4), m => Q.mejaCatur(m), .8); { const [x, y] = uv(-9.4, 70.6); at(x - 1.4, y, m => Q.gawang(m), [-.1, -.9, 2.9, .1]); } at(...uv(13.6, 69.6), m => jerami(m, .8), .7); at(...uv(6, 36.8), m => Q.bingkai(m), [-.8, -.1, .8, .15]);
+  for (const [u, v, r] of [[-11.6, 50, 'red'], [-14.8, 53, 'blue'], [14.6, 51, 'gold']]) at(...uv(u, v), m => payung(m, r), .8); at(...uv(-24.6, 25), m => lebah(m), .4); at(...uv(-25.4, 27), m => lebah(m, 'blue'), .4); at(...uv(24.4, 24.4), (m, r) => pergola(m, r, 3.2), 0); { const [x, y] = uv(24.4, 24.4); for (const i of [.05, 3.15]) for (const j of [0, 1.5]) blocks.push([x + i - .1, y + j - .1, x + i + .1, y + j + .1]); }
   for (const [u, v] of [[-9.6, 12.4], [6.2, 9.2], [26, 12.6], [-27, 38]]) at(...uv(u, v), (m, r) => G.tree(m, r, 'leaf', .85, { flower: .13, fr: 'red' }), .3); at(...uv(-26.4, 66), m => jerami(m, .85), .7); at(...uv(27, 64), m => G.crate(m, 'red'), .4); at(...uv(12.6, 57), m => G.gentong(m), .35);
   // wash place beside the mosque
   at(...uv(9.5, 21), m => { m.grp().box(-.9, -.5, 0, .9, .5, .5, W8, mat('blue', null, { o: .3 })); m.grp().box(-.9, -.56, .5, .9, -.44, 1.2, W8); for (const x of [-.5, 0, .5]) { m.cyl([x, -.44, .95], [x, -.2, .95], .04, .04, X.grey, { u: 6 }); } }, [-.9, -.55, .9, .5]);
@@ -67,5 +72,5 @@ function simpang() { const { M, blocks, at } = builder(town);
   for (let i = 0; i < 16000; i++) { const u = (r() - .5) * 74, v = r() * 104 - 4, [x, y] = uv(u, v), k = r(), a = r(); const inT = Math.hypot((u - TRACK.u) / TRACK.a, (v - TRACK.v) / TRACK.b) < 1, edge = Math.max((Math.abs(u) - 27) / 5, (8 - v) / 5, (v - 88) / 5), big = k < (inT ? 0 : Math.max(0, Math.min(1, .035 + edge))); const patch = noise(x * .3, y * .3, 63); if (!big && k < (patch > .55 ? .72 : .965)) continue; if (big && [1.4, 2.8, 4.2].some(q => trackD(x - q, y - q) < 1.7 || Math.hypot((x - y - TRACK.u) / TRACK.a, (x + y - 2 * q - TRACK.v) / TRACK.b) < 1)) continue; const m = big ? 1.15 : .4, sp = big ? 1.75 : .8; if (!free(x, y, m) || pl.some(p => Math.hypot(p[0] - x, p[1] - y) < (sp + p[2]) / 1.85)) continue; pl.push([x, y, sp]);
     big ? at(x, y, (n, q) => a < .4 ? G.tree(n, q, 'leaf', 1 + q() * .2) : a < .62 ? G.tree(n, q, 'lime', 1) : a < .76 ? G.tree(n, q, 'gold', .9) : a < .9 ? G.tree(n, q, 'leaf', 1, { flower: .2 }) : G.palm(n, q), .32) : at(x, y, (n, q) => a < .16 ? G.bush(n, q, 'leaf', .9, { flower: a < .09 ? .2 : 0 }) : a < .2 ? G.rock(n, q) : a < .68 ? (n.push(0, 0, 0, 0, .72), G.flowers(n, q, a < .36 ? 'pink' : a < .54 ? 'cream' : 'gold', 7), n.pop()) : G.grassTuft(n, q, a < .84 ? 'grass' : 'lime'), a < .2 ? .35 : 0); }
   return { meshes: [ground(town), M], lights: M.lights, nav: nav(town, blocks, () => null) }; }
-const CLEAR = [[-19.6, 36, 2.4], [13, 36, 2.4], [-5, 26, 3], [17, 41, 3], [-17, 41, 3], [0, 33, 4], [21, 67, 2.6], [-21, 66, 2.4], [9.5, 25, 1.6], [0, 46, 4]];
+const CLEAR = [[-19.6, 36, 2.4], [13, 36, 2.4], [-5, 26, 3], [17, 41, 3], [-17, 41, 3], [0, 33, 4], [21, 67, 2.6], [-21, 66, 2.4], [9.5, 25, 1.6], [0, 46, 4], [-8, 55.6, 2.4], [6, 37, 1.6]];
 export const TOWN = { simpang: [simpang, 800] };

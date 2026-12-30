@@ -66,6 +66,8 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/kota.js` | Shops, horse, contests, dating, wedding, TV (merged into `game.js` when building) |
 | `src/jelajah.js` | Building at home, the minibus, the city and the valley (merged into `game.js` when building) |
 | `src/rumah8.js`, `src/masuk.js` | Rooms, new villagers, barber, plants to pick, heart moments, the map |
+| `src/ramai.js` | Version 10: post office, bank, street stalls, fish auction, turtle nest, campfire tales, stargazing, photos, the travel journal, people strolling the city |
+| `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
 | `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |

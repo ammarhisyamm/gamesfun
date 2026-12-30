@@ -105,3 +105,7 @@ body:has(#talk:not([hidden])) #toasts,body:has(#modal:not([hidden])) #toasts{top
 @media(max-height:460px){#plang{left:auto;right:16px;transform:none;top:max(10px,env(safe-area-inset-top))}}
 @media(min-width:760px),(max-height:460px){.peta{grid-template-columns:max-content 1fr}.dunia{width:min(38vw,calc((100dvh - 140px)*.85))}}
 @media(min-height:461px){body:has(#talk:not([hidden])) #toasts{top:calc(max(8px,env(safe-area-inset-top)) + 72px)}}
+
+/* version 10: photos, storybook pages, photo strip */
+.polaroid canvas{width:min(100%,460px);image-rendering:pixelated;border:12px solid #fffaea;border-bottom-width:28px;box-shadow:0 0 0 4px var(--wood)}.kisah{max-width:520px;margin:auto}.kisah .ic{width:72px;height:72px}.kisah p{text-align:left;line-height:1.3;min-height:7em;margin:10px 0}.kisah small{display:block;margin-bottom:8px}
+.strip div{display:flex;justify-content:center;background:#8fd0e6;margin:0 auto 6px;width:220px;border:6px solid #fffaea}.strip canvas{width:96px;height:96px;image-rendering:pixelated}@media(max-height:460px){.polaroid canvas{width:min(60%,240px)}.kisah p{min-height:4em}.kisah .ic{display:none}.strip canvas{width:56px;height:56px}}
