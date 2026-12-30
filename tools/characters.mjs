@@ -13,6 +13,10 @@ export const CAST = {
   jaka:   { skin: 'tan', hair: 'hair', style: 'short', hat: 'blangkon', top: m('hair', 1.2, (p, n, [u]) => (u * 12 % 1) < .3 ? ['gold', -1] : 0), skirt: m('wood', 0, kawung('wood', .28)), len: .1, brows: 1, s: 1.06 },
   laras:  { skin: 'skin', hair: 'hair', style: 'braid', top: m('gold'), skirt: m('violet', 0, parang('violet', .3)), len: .1, apron: m('blue'), flower: 'cream' },
   dimas:  { kid: 1, skin: 'tan', hair: 'hair', style: 'spiky', top: m('red', 0, (p, n, uv, l) => l[2] > .62 && l[2] < .72 ? ['cream', 0] : 0), legs: m('cream', -.6), shorts: 1, s: .8 },
+  umar:   { skin: 'tan', hair: 'hair', style: 'messy', top: m('cream', 0, (p, n, uv, l) => (l[2] * 9 % 1) < .45 ? ['blue', 0] : 0), legs: m('blue', -.6), shorts: 1, scarf: m('gold', 0, kawung('gold', .22, 'red')), brows: 1, s: 1.05 },
+  wiryo:  { skin: 'tan', hair: 'grey', style: 'short', top: m('violet', -.6, lurik('violet', 'hair', .2)), skirt: m('blue', -.4, kawung('blue', .3)), len: .1, mustache: 1, sash: m('gold'), scarf: m('cream', -.2), old: 1, s: .98 },
+  // the little garden helpers that step out of the wayang screen
+  puna:   { kid: 1, skin: 'cream', hair: 'hair', style: 'konde', top: m('gold', 0, kawung('gold', .2, 'red')), skirt: m('red', 0, kawung('red', .24)), len: .2, brows: 1, s: .62 },
 };
 // pose: {w: walk phase -1..1, arm: 0..1 raise (work), t: tool}
 // SIZE: overall height next to doors. TALL: body stretch. HEAD: head size. HZ: where the head sits.

@@ -12,6 +12,9 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
 - **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
 - **Places:** the village, Eyang's house, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
+- **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu and stones in the temple forest. The map in the menu explains each one, shows who is there and takes you there.
+- **Village life:** eight villagers follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Three side stories: the lighthouse lamp, the keeper of the temple, Grandpa's boat.
+- **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
 - **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
 - **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
