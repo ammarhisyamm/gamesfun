@@ -1,0 +1,37 @@
+# Pulang Kampung
+
+A light, cozy farming and story game set in Kampung Kenanga, an Indonesian village. Come home to Eyang Sari, wake up Grandpa's garden, make friends, and bring back *Sedekah Bumi*, the village harvest thanksgiving.
+
+![The village](docs/village.png)
+
+## Play
+
+Open `dist/index.html` in a browser. It is one file with no server and no install. Progress saves in that browser.
+
+- **Phone:** tap to walk, talk and use things. Tap several plots in a row to queue the work.
+- **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story.
+- Indonesian and English, switchable at any time.
+
+## One look for everything
+
+![Characters](docs/characters.png)
+
+All art is drawn by code, not collected from different sources. `tools/palette.mjs` holds the only palette (22 colour ramps). Houses, trees, people, portraits, crops and icons all go through the same small renderer with the same sun, so they always match. Time of day recolours that same palette while you play.
+
+| File | What it holds |
+| --- | --- |
+| `tools/palette.mjs` | The shared colours |
+| `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
+| `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
+| `tools/world.mjs` | Village map and the inside of the house |
+| `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
+| `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
+
+## Change it
+
+Needs Node 20 or newer, no packages.
+
+```
+node tools/bake.mjs    # redraw all art into src/art.js (after changing art or the map)
+node tools/build.mjs   # make dist/index.html
+```
