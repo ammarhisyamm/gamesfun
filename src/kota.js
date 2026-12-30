@@ -8,8 +8,8 @@ const musimCard = () => card(opt.lang == 'en' ? MUSIMN[season()][1] : 'Musim ' +
 
 // ---------- a horse of your own ----------
 function dismount() { if (!P.ride) return; P.ride = 0; const m = P.home || sceneN, q = near(M, P.x + .9, P.y - .9); S.horse = { ...S.horse, sc: m, x: q[0], y: q[1], d: P.d }; }
-const mount = () => { const h = S.horse; P.x = h.x; P.y = h.y; P.d = h.d ?? P.d; P.path = []; queue = []; P.ride = 1; SND.play('pop'); };
-const horseThing = () => { const h = S.horse; if (!h || P.ride || h.sc != sceneN) return []; const fresh = h.day != S.day; return [{ x: h.x, y: h.y, a: null, l: fresh ? 'pet' : 'ride', b: [-24, -40, 24, 8], horse: 1, f: () => { if (fresh) { h.day = S.day; h.b = Math.min(10, (h.b || 0) + 1); SND.play('pop'); burst(h.x, h.y, 1.6, 9, B.red + 3); toast(T(U.brushed), 'kuda'); save(); } else mount(); } }]; };
+const mount = () => { const h = S.horse; P.x = h.x; P.y = h.y; P.d = h.d ?? P.d; P.path = []; queue = []; P.ride = 1; SND.play('ringkik'); };
+const horseThing = () => { const h = S.horse; if (!h || P.ride || h.sc != sceneN) return []; const fresh = h.day != S.day; return [{ x: h.x, y: h.y, a: null, l: fresh ? 'pet' : 'ride', b: [-24, -40, 24, 8], horse: 1, f: () => { if (fresh) { h.day = S.day; h.b = Math.min(10, (h.b || 0) + 1); SND.play('ringkik'); burst(h.x, h.y, 1.6, 9, B.red + 3); toast(T(U.brushed), 'kuda'); save(); } else mount(); } }]; };
 // horse and rider: who is in front depends on which way they face
 function pair(rider, d, mv, x, y, z, o = {}) { const g2 = mv ? (clock * 9 | 0) % 2 : 0, back = d > 2 && d < 6, bob = mv && g2 ? 1 : 0, horse = () => spr(`kuda${d}${mv ? g2 : (clock + x) % 5 < .4 ? 2 : 0}`, x, y, z, o.ho || {}), man = () => spr(rider, x, y, z, { ...o, up: 13 + bob }); back ? (horse(), man()) : d == 2 || d == 6 || d == 1 || d == 7 || d == 0 ? (man(), horse()) : (horse(), man()); }
 

@@ -30,6 +30,7 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Walk in:** 22 buildings have a room behind the door, with the owner inside at work and things to use: cook, bake, forge, rest, read, strike the drum, visit neighbours.
 - **Pick anything that sparkles:** beds, pots and fruit trees grow back after four days. Fruit follows the season. Finds fly straight into the bag.
 - **Barber:** four hairstyles and seven hair colours at Pangkas Rapi.
+- **Sound:** recorded effects for tools, animals, doors, footsteps (soil, wood, snow), and a background for each place: morning birds, night crickets, rain, sea, town, mountain wind.
 - **One map:** all seven areas joined in one picture; tap an area to see its places and go there.
 - **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
 - **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
@@ -66,6 +67,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/jelajah.js` | Building at home, the minibus, the city and the valley (merged into `game.js` when building) |
 | `src/rumah8.js`, `src/masuk.js` | Rooms, new villagers, barber, plants to pick, heart moments, the map |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
+| `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 
 ## Change it
