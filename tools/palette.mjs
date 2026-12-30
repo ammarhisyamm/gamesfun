@@ -24,6 +24,8 @@ export const RAMPS = {
   cream:   ['#7f6e8b','#b19fa6','#d9c5ae','#f8e8c8','#fffaea'],
   violet:  ['#33265c','#503a80','#7350a0','#9f74c1','#dcb8e6'],
   hair:    ['#1c162d','#29203c','#3a2b48','#523c58','#80607a'],
+  snow:    ['#6f7ba8','#9db0d2','#c9d9ea','#ecf3f7','#ffffff'],
+  white:   ['#7b86a3','#a9b4c6','#d3dadd','#f1f3ee','#ffffff'],
   grey:    ['#5d5a7c','#8886a0','#aeabbc','#d6d2d6','#f6f3ee'],
 };
 export const NAMES = Object.keys(RAMPS);
@@ -33,3 +35,7 @@ for (const n of NAMES) {
   BASE[n] = COLORS.length;
   for (const h of RAMPS[n]) COLORS.push([1,3,5].map(i => parseInt(h.slice(i, i+2), 16)));
 }
+// in-between tones live after the full ones: pal('grass', 2.5) sits halfway between tone 2 and 3
+export const HALF = COLORS.length, mid = (a, b) => a.map((v, i) => Math.round((v + b[i]) / 2));
+for (const n of NAMES) for (let i = 0; i < 4; i++) COLORS.push(mid(COLORS[BASE[n] + i], COLORS[BASE[n] + i + 1]));
+export const pal = (r, l) => { const h = Math.max(0, Math.min(8, Math.round(l * 2))); return h & 1 ? HALF + (BASE[r] - 1) / 5 * 4 + (h >> 1) : BASE[r] + (h >> 1); };

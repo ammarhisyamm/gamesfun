@@ -13,8 +13,13 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
 - **Places:** the village, Eyang's house, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
 - **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu and stones in the temple forest. The map in the menu explains each one, shows who is there and takes you there.
-- **Village life:** eight villagers follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Three side stories: the lighthouse lamp, the keeper of the temple, Grandpa's boat.
+- **Village life:** thirteen villagers follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
+- **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
+- **Four seasons:** seven days each, with their own colours, weather and crops. Winter brings mountain snow.
+- **Hearts:** every villager has their own hearts, favourite gifts and birthday. Four of them (Tari, Ayu, Bayu, Umar) can be dated and married.
+- **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
+- **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
 - **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
 - **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
@@ -22,6 +27,8 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 ## One look for everything
 
 ![The beach](docs/pantai.png)
+
+![Simpang Kenanga](docs/simpang.png)
 
 ![The temple forest](docs/candi.png)
 
@@ -34,8 +41,10 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/palette.mjs` | The shared colours |
 | `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
 | `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
-| `tools/world.mjs`, `places.mjs` | Village map and house interior; beach and temple forest |
+| `tools/world.mjs`, `places.mjs`, `town.mjs` | Village map and house interior; beach and temple forest; Simpang Kenanga |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
+| `src/desa.js`, `src/hidup.js` | Places, routines, villagers, seasons, crops, recipes, events |
+| `src/kota.js` | Shops, horse, contests, dating, wedding, TV (merged into `game.js` when building) |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 
 ## Change it
