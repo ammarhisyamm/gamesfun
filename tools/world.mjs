@@ -2,7 +2,7 @@
 // Handy axes: u = x - y (screen right), v = x + y (screen down). 1 tile = 32x16 px.
 import { Mesh, mat, render, noise, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
-import { petak, jerami, gerobak, gudang, para, lebah } from './kebun.mjs';
+import { petak, jerami, gerobak, gudang, para, lebah, tiangcukur } from './kebun.mjs';
 import { streetD, paver, hedge, halte, rambu, ayunan } from './jalan.mjs';
 const { X } = G, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const W = 1408, H = 1024, OX = 704, OY = 40, ZS = 19.5959;
@@ -63,7 +63,7 @@ export function village(opt = {}) {
   at(13, 21, (m, r) => G.pendopo(m, r)); for (const x of [.25, 2.1, 3.9, 5.75]) for (const y of [.25, 2.1, 3.9, 5.75]) blocks.push([13 + x - .12, 21 + y - .12, 13 + x + .12, 21 + y + .12]);
   at(17.3, 26, m => G.gong(m), [-.9, -.2, .9, .2], 0, 1, .4); at(18.4, 22.4, m => G.saron(m), [-.2, -.6, .2, .6], -Math.PI / 2, 1, .4); at(14.7, 26, m => G.bonang(m), [-.7, -.3, .7, .3], 0, 1, .4);
   at(29, 18.6, (m, r) => G.warung(m, r), [-.1, -.1, 4.5, 2.5]); at(34.6, 20.4, m => G.crate(m, 'red'), .4); at(34.7, 21.4, m => G.crate(m, 'gold'), .4); at(35.3, 20.8, m => G.crate(m, 'green'), .4); at(27.2, 21.7, m => G.table(m, .5), .75); at(27.9, 19.4, m => G.sepeda(m), [-.3, -.2, 1.4, .2]);
-  at(34.6, 31, m => G.lincak(m, 1.7), [0, 0, 1.7, .6]); at(8, 32, (m, r) => G.joglo(m, r, { size: [5, 4], wall: X.plank, door: X.green, bench: false }), [-.1, -.1, 5.1, 4.05]); at(36.2, 39.6, m => G.pos(m), [0, 0, 2.2, 2], 0); at(33, 62.5, m => G.gapura(m), 0); blocks.push([30.6, 62, 31.85, 63], [34.15, 62, 35.4, 63]);
+  at(34.6, 31, m => G.lincak(m, 1.7), [0, 0, 1.7, .6]); at(8, 32, (m, r) => { G.joglo(m, r, { size: [5, 4], wall: X.creamW, door: X.red, bench: false }); }, [-.1, -.1, 5.1, 4.05]); at(12.2, 36.55, m => tiangcukur(m), .2); at(14.1, 37.1, m => { m.grp(); for (const s of [-.85, .85]) m.cyl([s, -.03, 0], [s, -.03, 1.7], .06, .05, X.wood, { u: 6 }); G.sign(m, 'CUKUR', 0, 0, 1, 2.1, X.wood); }, [-1, -.2, 1, .2]); at(7.6, 36.5, m => G.lincak(m, 1.3), [0, 0, 1.3, .6]); at(36.2, 39.6, m => G.pos(m), [0, 0, 2.2, 2], 0); at(33, 62.5, m => G.gapura(m), 0); blocks.push([30.6, 62, 31.85, 63], [34.15, 62, 35.4, 63]);
   for (const [x, y] of [[25.3, 23.4], [35.6, 28.2], [24.6, 32.9], [35.1, 38.6], [31.1, 45.1], [35, 49], [35.1, 56.6], [31, 60.4], [35.2, 66], [20, 32.8], [19.6, 45], [16.4, 49], [19.6, 56.8], [42.6, 45], [46.6, 22.4], [50.6, 48.4], [11.2, 30], [12.6, 45], [42.6, 38.4]]) at(x, y, m => G.lamp(m), .15);
   // --- batik house across the river
   at(46, 12.6, (m, r) => G.joglo(m, r, { size: [5, 4], wall: X.creamW, door: X.blue }), [-.1, -.1, 5.1, 4.05]);

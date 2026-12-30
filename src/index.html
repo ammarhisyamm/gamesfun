@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pulang Kampung</title>
-<meta name="claude:search" content="Pulang Kampung is a light, cozy farming and story game set in an Indonesian village. You return to your grandmother's house, grow crops, fish, cook and befriend eighteen neighbours to bring back the Sedekah Bumi festival. Upgrade your house and garden, ride a minibus to a city and a tea valley, and choose how side stories end. Four seasons, contests, horses, courtship and marriage. Isometric pixel art, playable on phone or laptop, in Indonesian or English. Similar to Harvest Moon or Stardew Valley.">
+<meta name="claude:search" content="Pulang Kampung is a light, cozy farming and story game set in an Indonesian village. You return to your grandmother's house, grow crops, fish, cook and befriend twenty neighbours to bring back the Sedekah Bumi festival. Upgrade your house and garden, ride a minibus to a city and a tea valley, and choose how side stories end. Four seasons, contests, horses, courtship and marriage. Isometric pixel art, playable on phone or laptop, in Indonesian or English. Similar to Harvest Moon or Stardew Valley.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@700&display=swap">
 <style>/*CSS*/</style>
@@ -12,19 +12,20 @@
 <canvas id="cv" aria-label="Kampung Kenanga"></canvas>
 <div id="fade"></div>
 <div id="hud" hidden>
-  <div id="clock"><b id="hDay"></b><span id="hTime"></span></div>
+  <div id="clock"><i id="hS" aria-hidden="true"></i><b id="hDay"></b><span id="hTime"></span></div>
   <button id="goal" aria-expanded="false"><b id="gT"></b><span id="gD"></span></button>
   <button id="bMenu"><i aria-hidden="true"></i><em id="dot" hidden></em></button>
   <div id="seeds" role="toolbar"></div>
   <div id="joy" aria-hidden="true"><i></i></div>
-  <button id="act"></button>
+  <button id="act"><i aria-hidden="true"></i></button>
 </div>
 <div id="musim" hidden aria-live="polite"></div>
+<div id="plang" hidden aria-live="polite"></div>
 <div id="laga" hidden></div>
 <div id="bark" hidden aria-hidden="true"></div>
 <div id="toasts" aria-live="polite"></div>
 <p id="sr" aria-live="polite"></p>
-<div id="talk" hidden><div class="who"><canvas id="face" width="72" height="72"></canvas><b id="nm"></b></div><div class="say"><p id="txt"></p><div id="opts"></div><i id="nx">▼</i></div></div>
+<div id="talk" hidden><div class="who"><canvas id="face" width="72" height="72"></canvas><b id="nm"></b></div><div class="say"><p id="txt"></p><div id="opts"></div><i id="nx" aria-hidden="true">▼</i><span id="hk" role="img" hidden></span></div></div>
 <div id="modal" hidden></div>
 <main id="title"><p id="loading"></p></main>
 <script>/*JS*/</script>

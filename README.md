@@ -16,17 +16,21 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Home farm:** Eyang's house, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (two steps), more garden (two steps) and bamboo spouts that water it.
 - **Minibus:** from the stop at the crossroads to Kota Cakra (bookshop, bakery, clothes, herb shop, theatre, ferris wheel) and Lembah Teh (tea picking, hot spring, tea house, lake). It also carries parcels.
 - **Stories you decide:** three side stories end the way you choose, and the choice changes routines, events and prices.
-- **Places:** the village, the beach past the south gate, and the temple forest up the hill. Four pages of Grandpa's journal are hidden out there.
-- **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu and stones in the temple forest. The map in the menu explains each one, shows who is there and takes you there.
-- **Village life:** eighteen people follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
+- **Places:** the village, the beach past the south gate, and the spice forest up the hill. Four pages of Grandpa's journal are hidden out there.
+- **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu in the spice forest. The map in the menu explains each one, shows who is there and takes you there.
+- **Village life:** twenty people follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
 - **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
 - **Four seasons:** seven days each, with their own colours, weather and crops. Winter brings mountain snow.
 - **Grandpa's secret:** a mystery in five chapters. Eight clues can be found in any order, each at its own place, hour or weather. Your decision leads to one of four endings, one of them hidden.
 - **Heart scenes:** forty short scenes that start by themselves when hearts, place, hour and weather fit. The villagers menu hints at the next one. Choices are remembered in later scenes.
-- **Festival year:** flower festival, beach festival, fireworks, harvest, autumn music, snow, Christmas and New Year's Eve, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
+- **Festival year:** flower festival, beach festival, fireworks, harvest, autumn music, snow, Lebaran (Eid) and New Year's Eve, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
 - **Chance meetings:** fourteen small encounters that depend on weather, season and hour.
-- **Hearts:** every villager has their own hearts, favourite gifts and birthday. Four of them (Tari, Ayu, Bayu, Umar) can be dated and married.
+- **Hearts:** every villager has their own hearts, favourite gifts and birthday. Play as a girl or a boy: a boy can court Tari, Ayu, Mei and Euis, a girl can court Bayu, Umar, Rangga and Damar. Every heart gained brings a small moment, with full scenes at 2, 5 and 8 hearts.
+- **Walk in:** 22 buildings have a room behind the door, with the owner inside at work and things to use: cook, bake, forge, rest, read, strike the drum, visit neighbours.
+- **Pick anything that sparkles:** beds, pots and fruit trees grow back after four days. Fruit follows the season. Finds fly straight into the bag.
+- **Barber:** four hairstyles and seven hair colours at Pangkas Rapi.
+- **One map:** all seven areas joined in one picture; tap an area to see its places and go there.
 - **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
 - **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
 - **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
@@ -43,7 +47,7 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 
 ![Simpang Kenanga](docs/simpang.png)
 
-![The temple forest](docs/candi.png)
+![The spice forest](docs/candi.png)
 
 ![Characters](docs/characters.png)
 
@@ -54,12 +58,14 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/palette.mjs` | The shared colours |
 | `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
 | `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
-| `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and temple forest; Simpang Kenanga; home farm, city and tea valley; roads and minibus |
+| `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and spice forest; Simpang Kenanga; home farm, city and tea valley; roads and minibus |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
 | `src/desa.js`, `src/hidup.js`, `src/jauh.js` | Places, routines, villagers, seasons, crops, recipes, events |
 | `src/babad.js`, `src/babad_run.js` | Grandpa's secret, heart scenes, festivals, chance meetings: the text, and what runs it |
 | `src/kota.js` | Shops, horse, contests, dating, wedding, TV (merged into `game.js` when building) |
 | `src/jelajah.js` | Building at home, the minibus, the city and the valley (merged into `game.js` when building) |
+| `src/rumah8.js`, `src/masuk.js` | Rooms, new villagers, barber, plants to pick, heart moments, the map |
+| `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 
 ## Change it

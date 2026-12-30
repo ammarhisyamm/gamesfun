@@ -58,7 +58,7 @@ PESAN.push(['mei', 'teh', 4, 2], ['dadang', 'jagung', 2, 2], ['seno', 'bambu', 3
 Object.assign(ASAL, { teh: 'kebunteh', tehmelati: 'rumahteh', roti: 'roti' });
 
 // ---------- places, grouped by the part of the world they are in ----------
-const DAERAH = [['lahan', ['Tanah Akung', 'Home farm']], ['desa', ['Desa', 'Village']], ['simpang', ['Simpang', 'Simpang']], ['pantai', ['Pantai', 'Beach']], ['candi', ['Candi', 'Temple']], ['kota', ['Kota', 'City']], ['gunung', ['Lembah', 'Valley']]];
+const DAERAH = [['lahan', ['Tanah Akung', 'Home farm']], ['desa', ['Desa', 'Village']], ['simpang', ['Simpang', 'Simpang']], ['pantai', ['Pantai', 'Beach']], ['candi', ['Pondok', 'Cottage']], ['kota', ['Kota', 'City']], ['gunung', ['Lembah', 'Valley']]];
 Object.assign(TEMPAT.find(p => p.id == 'kebun'), { sc: 'lahan', r: 5.5, at: [21, 30.4] }); Object.assign(TEMPAT.find(p => p.id == 'rumah'), { sc: 'lahan', r: 5, at: [15, 18.4], f: ['Tidur, masak, ganti baju. Papan di samping sumur untuk memperbesar rumah dan kebun.', 'Sleep, cook, change clothes. Use the board by the well to grow the house and garden.'] });
 TEMPAT.splice(2, 0,
   { id: 'kandangku', sc: 'lahan', r: 5, at: [36.7, 19.9], n: ['Kandang kuda', 'Horse stable'], f: ['Rumah untuk kudamu. Mas Bayu di Simpang tahu cara mendapatkannya.', 'A home for your horse. Bayu in Simpang knows how to get one.'], i: 'kuda' },

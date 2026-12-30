@@ -28,8 +28,13 @@ export const CAST = {
   euis:   { skin: 'tan', hair: 'hair', style: 'braid', hat: 'caping', top: m('green', .3), skirt: m('pink', -.3, kawung('pink', .26)), len: .1, scarf: m('gold', 0, kawung('gold', .22, 'red')) },
   dadang: { skin: 'tan', hair: 'grey', style: 'short', hat: 'peci', top: m('white', -.3), legs: m('green', -.8), scarf: m('green', 0, kawung('green', .24)), beard: 1, old: 1, s: .98 },
   // the little garden helpers that step out of the wayang screen
+  rangga: { skin: 'skin', hair: 'hair', style: 'quiff', top: m('cream', .1), legs: m('blue', -.8), apron: m('red', 0, lurik('red', 'cream', .24)), brows: 1, s: 1.02 },
+  damar:  { skin: 'tan', hair: 'hair', style: 'wavy', top: m('white', -.2), legs: m('wood', -.4), apron: m('weave', .2), glasses: 1, s: 1.04 },
   puna:   { kid: 1, skin: 'cream', hair: 'hair', style: 'konde', top: m('gold', 0, kawung('gold', .2, 'red')), skirt: m('red', 0, kawung('red', .24)), len: .2, brows: 1, s: .62 },
 };
+// what the village barber can do: the player, with three more haircuts each
+Object.assign(CAST, { sekarb: { ...CAST.sekar, style: 'bob', pin: 'gold', hairpin: 0 }, sekarc: { ...CAST.sekar, style: 'braid', flower: 'cream', hairpin: 0 }, sekard: { ...CAST.sekar, style: 'hijab', hijab: m('cream', .1), hairpin: 0 }, bimab: { ...CAST.bima, style: 'short' }, bimac: { ...CAST.bima, style: 'quiff' }, bimad: { ...CAST.bima, style: 'short', hat: 'peci' } });
+export const PEMAIN = /^(sekar|bima)[bcd]?$/;
 // pose: {w: walk phase -1..1, arm: 0..1 raise (work), t: tool}
 // SIZE: overall height next to doors. TALL: body stretch. HEAD: head size. HZ: where the head sits.
 export const SIZE = .82, TALL = 1.1, HEAD = .83, HZ = 1.27;
@@ -55,6 +60,8 @@ export function person(c, dir = 0, pose = {}) {
   const cap = (front, low = -.25) => { M.ell(0, -.05, hz + .06, .405, .375, .375, H, { u: 24, v: 14, lo: .32 }); M.ell(0, -.13, hz, .4, .3, .37, H, { u: 20, v: 14, lo: low * 2 }); for (let i = -3; i <= 3; i++) M.ell(i * .1, .27 - Math.abs(i) * .035, hz + .27 - (front ? Math.abs(i) * .02 : 0), .085, .085, .085, H, { u: 7, v: 6 }); };
   if (c.style == 'pony') { cap(1); M.grp(); M.ell(.0, -.42, hz + .2, .12, .12, .12, X.gold, { u: 8, v: 6 }); M.ell(0, -.52, hz + .02, .15, .14, .26, H); M.ell(0, -.55, hz - .22, .1, .1, .16, H); for (const s of [-1, 1]) M.ell(s * .34, .1, hz - .02, .06, .09, .2, H, { u: 7, v: 6 }); }
   if (c.style == 'messy' || c.style == 'spiky') { cap(1); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .22 + (i % 3) * .06; M.cyl([Math.cos(a) * r, Math.sin(a) * r - .05, hz + .3], [Math.cos(a) * r * 1.55, Math.sin(a) * r * 1.55 - .05, hz + (c.style == 'spiky' ? .55 : .45)], .12, .01, H, { u: 6 }); } }
+  if (c.style == 'quiff') { cap(0); for (let i = 0; i < 6; i++) { const x = (i - 2.5) * .1; M.cyl([x, .2, hz + .3], [x * .8 + .05, .2 + .06, hz + .53 - Math.abs(i - 3) * .035], .11, .05, H, { u: 7 }); } }
+  if (c.style == 'wavy') { cap(1); for (let i = 0; i < 13; i++) { const a = i * 2.4, r = .16 + (i % 4) * .065; M.ell(Math.cos(a) * r, Math.sin(a) * r - .06, hz + .4 - r * .42, .115, .115, .1, H, { u: 8, v: 6 }); } for (const q of [-1, 1]) M.ell(q * .35, -.02, hz + .04, .07, .13, .15, H, { u: 8, v: 6 }); }
   if (c.style == 'konde') { cap(1); M.grp(); M.ell(0, -.42, hz + .12, .2, .16, .19, H); M.ell(.1, -.5, hz + .24, .05, .05, .05, X.gold, { u: 6, v: 5 }); }
   if (c.style == 'braid') { cap(1); M.grp(); for (let i = 0; i < 5; i++) M.ell(.3 - i * .012, .1 + i * .03, hz - .14 - i * .13, .1 - i * .008, .1 - i * .008, .085, H, { u: 8, v: 6 }); M.ell(.26, .24, hz - .8, .06, .06, .06, X.red, { u: 6, v: 5 }); }
   if (c.style == 'short') { if (c.hat == 'peci') M.ell(0, -.08, hz, .39, .33, .36, H, { u: 20, v: 14, lo: -.6 }); else cap(0); }

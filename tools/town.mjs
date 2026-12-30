@@ -3,13 +3,10 @@
 import { mat, noise, rng, hash } from './render.mjs';
 import * as G from './models.mjs';
 import { paver } from './jalan.mjs';
+import { petak, payung, gerobak, lebah, pergola, jerami } from './kebun.mjs';
 import { line, wob, uv, fleck, grass, ground, builder, nav } from './places.mjs';
 const { X } = G, PI = Math.PI, fr = v => v - Math.floor(v), W8 = mat('white'), WP = mat('white', p => (hash(p[0] * 9 | 0, p[1] * 9 | 0, p[2] * 9 | 0) - .5) * .3);
-export const glow = (r, l = 4) => mat(r, null, { glow: l });
-export const win = (M, x, z, y, w = .8, h = .8, f = X.wood) => { M.lights ??= []; M.lights.push([...M.P([x, y + .5, z]), 1]); M.box(x - w / 2 - .08, y, z - .08, x + w / 2 + .08, y + .07, z + h + .08, f); M.box(x - w / 2, y + .02, z, x + w / 2, y + .09, z + h, X.glass); M.box(x - .03, y + .05, z, x + .03, y + .12, z + h, f); M.box(x - w / 2, y + .05, z + h * .55, x + w / 2, y + .12, z + h * .55 + .05, f); };
-export const door = (M, x, z, y, m = X.blue, w = 1, h = 1.6) => { M.grp().box(x - w / 2 - .1, y, z, x + w / 2 + .1, y + .08, z + h + .1, X.woodD); M.box(x - w / 2, y + .04, z, x + w / 2, y + .11, z + h, m); M.box(x - .02, y + .1, z, x + .02, y + .13, z + h, X.woodD); M.ell(x + .13, y + .15, z + h * .48, .05, .05, .05, X.gold, { u: 6, v: 4 }); };
-export const side = (M, x, f) => { M.push(x, 0, 0, -PI / 2); f(); M.pop(); };
-export const lantern = (M, x, y, z, r = 'gold') => { M.lights.push([...M.P([x, y, z]), 1.3]); M.grp().cyl([x, y, z], [x, y, z + .3], .02, .02, X.dark, { u: 4 }); M.ell(x, y, z - .08, .14, .14, .17, glow(r), { u: 9, v: 7 }); };
+import { glow, win, door, side, lantern } from './dinding.mjs'; export { glow, win, door, side, lantern };
 
 function toko(M) { M.lights ??= []; const w = 5, d = 4, z = .25, h = 2.5; M.grp().box(-.15, -.15, 0, w + .15, d + .25, z, X.stone, X.floor); M.grp().box(0, 0, z, w, d - .8, h, mat('cream', p => p[2] < z + .7 ? ['green', fr(p[0] * 2.4 + p[1] * 2.4) < .1 ? -1 : 0] : 0));
   door(M, 1.1, z, d - .8, mat('green')); win(M, 3.3, z + .75, d - .8, 2, .95, mat('green')); side(M, w, () => { win(M, -1.5, z + .8, 0, 1.2, .8, mat('green')); });
@@ -55,6 +52,11 @@ function simpang() { const { M, blocks, at } = builder(town);
   for (const [u, v] of [[9, 41.5], [-8, 41.5], [28, 43.6], [-6.6, 32.5], [7.4, 33], [-24, 48], [12, 53], [-10, 55.5]]) at(...uv(u, v), m => G.lamp(m), .15);
   at(...uv(6.5, 50.4), m => G.lincak(m, 1.7), [0, 0, 1.7, .6]); at(...uv(-7.5, 50), m => G.lincak(m, 1.5), [0, 0, 1.5, .6]); at(...uv(10, 28), m => G.sepeda(m), [-.3, -.2, 1.4, .2]); for (const [u, v, c] of [[12, 37.5, 'red'], [11, 36.6, 'gold']]) at(...uv(u, v), m => G.crate(m, c), .35);
   for (const [u, v, c] of [[-13, 38.6, 'pink'], [-20.5, 38.6, 'cream'], [-5, 29.4, 'cream'], [4.5, 29.2, 'pink'], [14, 38.8, 'gold']]) at(...uv(u, v), (m, r) => G.potted(m, r, c), .2);
+  // herb plots behind the clinic, the mosque garden, the shop's own beds, a food corner by the plaza and sunflowers inside the track
+  const bed = (u, v, w, d, k, q) => put(u, v, (m, r) => petak(m, r, w, d, k, q), w, d);
+  for (const b of [[-19, 13, 3.4, 1.5, 'sayur'], [-14.6, 16.4, 3.4, 1.5, ['putih', 'kuning']], [-22.6, 18.4, 3, 1.5, ['ungu', 'biru']], [-10.6, 30, 2.4, 1.3, ['putih', 'ungu']], [-9.4, 37, 2.6, 1.2, ['kuning', 'mawar']], [10.6, 10.4, 3.4, 1.5, ['mawar', 'putih']], [15.2, 13.2, 3.4, 1.5, ['merahjambu', 'kuning']], [19.6, 16.6, 3, 1.5, 'stroberi'], [5.4, 35.4, 2.4, 1.2, ['mawar', 'kuning']], [25.2, 37, 2.6, 1.3, 'sayur'], [-15, 57, 2.4, 1.2, ['biru', 'putih']], [-9.4, 57.4, 2.4, 1.2, ['merahjambu', 'putih']], [6, 55.6, 2.4, 1.2, ['ungu', 'kuning']], [-8.6, 66.4, 3.2, 1.4, 'matahari', { sx: .8 }], [9.6, 78, 3.2, 1.4, 'matahari', { sx: .8 }], [-11.6, 75, 2.4, 1.3, 'labu'], [13.4, 69, 2.4, 1.3, 'labu']]) bed(...b);
+  for (const [u, v, r] of [[-11.6, 50, 'red'], [-14.8, 53, 'blue'], [14.6, 51, 'gold']]) at(...uv(u, v), m => payung(m, r), .8); at(...uv(-7.4, 53.4), m => gerobak(m), .85, .3); at(...uv(-24.6, 25), m => lebah(m), .4); at(...uv(-25.4, 27), m => lebah(m, 'blue'), .4); at(...uv(24.4, 24.4), (m, r) => pergola(m, r, 3.2), 0); { const [x, y] = uv(24.4, 24.4); for (const i of [.05, 3.15]) for (const j of [0, 1.5]) blocks.push([x + i - .1, y + j - .1, x + i + .1, y + j + .1]); }
+  for (const [u, v] of [[-9.6, 12.4], [6.2, 9.2], [26, 12.6], [-27, 38]]) at(...uv(u, v), (m, r) => G.tree(m, r, 'leaf', .85, { flower: .13, fr: 'red' }), .3); at(...uv(-26.4, 66), m => jerami(m, .85), .7); at(...uv(27, 64), m => G.crate(m, 'red'), .4); at(...uv(12.6, 57), m => G.gentong(m), .35);
   // wash place beside the mosque
   at(...uv(9.5, 21), m => { m.grp().box(-.9, -.5, 0, .9, .5, .5, W8, mat('blue', null, { o: .3 })); m.grp().box(-.9, -.56, .5, .9, -.44, 1.2, W8); for (const x of [-.5, 0, .5]) { m.cyl([x, -.44, .95], [x, -.2, .95], .04, .04, X.grey, { u: 6 }); } }, [-.9, -.55, .9, .5]);
   // paddock rail inside of the track, gate and flags
