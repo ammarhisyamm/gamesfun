@@ -1,5 +1,6 @@
 // Crops, soil, item icons and small moving props.
 import { Mesh, mat, render, rng, hash } from './render.mjs';
+import { IKON14, DAPUR, MASAKAN14 } from './tempat14.mjs';
 import * as G from './models.mjs';
 import { angkot } from './jalan.mjs';
 import { botol } from './benda.mjs';
@@ -111,6 +112,7 @@ export const ICONS = {
 };
 export const crop = (k, s) => { const M = new Mesh(); CROPS[k](M, s, rng(31 + s)); return render(M, { w: 32, h: 44, ox: 16, oy: 34, sres: 40, frame: false }); };
 export const soil = wet => { const M = new Mesh(), t = mat(wet ? 'wet' : 'soil', (p) => { const f = (p[0] / .24 % 1 + 1) % 1; return (f < .3 ? -1.5 : f > .75 ? .7 : 0) + (Math.sin(p[0] * 40 + p[1] * 61) > .8 ? -.6 : 0) + .2; }); M.box(-.48, -.48, 0, .48, .48, .06, t); return render(M, { w: 32, h: 22, ox: 16, oy: 12, shadow: false, frame: false }); };
+Object.assign(ICONS, IKON14, MASAKAN14(dish, bowl));
 export const icon = k => { const M = new Mesh(); ICONS[k](M); return render(M, { w: 24, h: 24, ox: 12, oy: 19, view: { S: 25, e: .62 }, sres: 50, frame: false }); };
 export const small = k => { const M = new Mesh(); M.push(0, 0, 0, 0, .46); ICONS[k](M); return render(M, { w: 16, h: 16, ox: 8, oy: 12, sres: 60, frame: false }); };
 const mobil = a => [M => { M.push(0, 0, 0, a); angkot(M); M.pop(); }, 100, 92, 58];
@@ -150,4 +152,5 @@ export const PROPS = {
   kepiting: [M => { M.grp().ell(0, 0, .13, .2, .15, .1, X.red, { u: 10, v: 7 }); for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) M.cyl([s * .15, -.08 + i * .08, .1], [s * .32, -.12 + i * .12, 0], .03, .02, X.red, { u: 5 }); M.ell(s * .28, .14, .2, .08, .07, .08, mat('roof', null, { o: .6 }), { u: 7, v: 5 }); M.cyl([s * .07, .1, .2], [s * .07, .1, .3], .02, .025, X.dark, { u: 5 }); } }, 20, 18, 12],
   peti: [M => { M.grp().box(-.42, -.3, 0, .42, .3, .42, X.plankH, X.wood); M.box(-.46, -.34, .42, .46, .34, .5, X.wood); M.box(-.16, .3, .12, .16, .33, .32, X.gold); }, 32, 32, 22],
 };
+Object.assign(PROPS, DAPUR);
 export const prop = k => { const [f, w, h, cy] = PROPS[k], M = new Mesh(); f(M); return render(M, { w, h, ox: w / 2, oy: cy, sres: 40, frame: false }); };

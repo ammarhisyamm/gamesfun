@@ -74,8 +74,14 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/duduk.js` | Version 11: sitting, lying down, meals, prayer times and Friday prayer, sleeping villagers, illness and its cures |
 | `src/cerita12.js`, `src/ternak.js` | Version 12: long stories, birthdays, dislikes, achievements, rivals (text); livestock, greenhouse, contests, daily stock (logic) |
 | `src/surat.js` | Version 13: letters (mailbox at home, counter at the post office, answers that arrive two days later, festival invitations) |
+| `src/isi14.js` | Tool levels, fish, new recipes, cooking steps, texts for the 14 new places |
+| `src/alat.js` | Tool levels, forge, fish log |
+| `src/obrol.js`, `src/obrol_run.js` | Villager lines and questions, and the no-repeat picker |
+| `src/dapur.js` | Hands-on cooking: cut, grind, cook, pour, season; free cooking |
+| `src/tempat14.js` | What the 14 new places do |
 | `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
+| `tools/tempat14.mjs` | Models for the 14 new places and the kitchen |
 | `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
 

@@ -2,6 +2,7 @@
 // Same renderer, sun and palette as world.mjs. u = x - y (right), v = x + y (down).
 import { Mesh, mat, noise, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
+import * as T14 from './tempat14.mjs';
 import { petak, para, lebah, pergola, sawahan, gerobak } from './kebun.mjs';
 import * as Q from './benda.mjs';
 const { X } = G, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -37,6 +38,7 @@ function pantai() { const { M, blocks, at } = builder(beach), S = (u, v) => uv(u
   { const [x, y] = S(16, 37.6); at(x, y, m => { m.grp(); for (const q of [0, 3.2]) m.cyl([q, 0, 0], [q, 0, 1.5], .06, .05, X.bambooY, { u: 6 }); m.cyl([0, 0, 1.4], [3.2, 0, 1.4], .035, .035, X.bambooY, { u: 5 }); for (let i = 0; i < 8; i++) { m.grp().ell(.35 + i * .36, 0, 1.1, .08, .07, .22, mat('grey'), { u: 7, v: 5 }); m.tri([.25 + i * .36, 0, .78], [.45 + i * .36, 0, .78], [.35 + i * .36, 0, .95], mat('grey'), [0, 1, 0], [0, 1, 0], [0, 1, 0]); } }, [0, -.1, 3.2, .1]); }
   for (const [u, v] of [[2.4, 14], [-5.4, 23], [3.6, 32], [7.2, 50], [-19, 40]]) at(...S(u, v), m => G.lamp(m), .15);
   at(...S(-13.5, 42), m => G.lincak(m, 1.6), [0, 0, 1.6, .6]);
+  at(14.4, 15, m => T14.garam(m), [0, 0, 4.2, 3]); at(-1.6, 17.2, m => T14.ayunjaring(m), [0, -.2, 3, .2]);
   // a working beach: the fish auction, nets and crates on the harbour side; coconuts, volleyball and sand toys on the other
   { const mid = (u, v, w, d, f) => { const [a, b] = S(u, v), x = a - w / 2, y = b - d / 2; at(x, y, f, [-.1, -.1, w + .1, d + .1]); }; mid(16.5, 30, 6, 3.4, m => Q.lelang(m)); mid(-19.5, 34, 3.2, 2, m => Q.kelapaMuda(m)); at(...S(22, 32.6), m => Q.jaring(m), [-.1, -.1, 3.3, .4]); at(...S(12.6, 48.6), m => Q.petiIkan(m, 2), .45); 
     { const [x, y] = S(8, 41); at(x - 2.2, y, m => Q.voli(m), [-.1, -.1, 4.5, .1]); } at(...S(-5.4, 50.4), m => Q.istana(m), [-1, -.8, 1.5, .8]); at(...S(-12, 49), m => Q.penyu(m), [-1.2, -1, 1.7, 1]); at(...S(24.6, 49.6), (m, r) => Q.kolamKarang(m, r), 1.3); at(...S(-6.4, 42.6), m => Q.bingkai(m), [-.8, -.1, .8, .15]); }
@@ -61,6 +63,8 @@ function candi(full) { const { M, blocks, at } = builder(forest), S = uv, [cx, c
   at(cx - 2.5, cy - 4, (m, r) => G.joglo(m, r, { size: [5, 4], wall: X.plank, door: X.green, bench: false }), [-.1, -.1, 5.1, 4.05]);
   bed(cx - 4.9, cy + 2.2, 3.3, 1.4, ['putih', 'ungu']); bed(cx + 1.6, cy + 2.2, 3.3, 1.4, 'sayur'); bed(cx - 4.9, cy + 4.2, 3.3, 1.2, 'stroberi'); bed(cx + 1.6, cy + 4.2, 3.3, 1.2, ['kuning', 'mawar']); at(cx + 3.6, cy + .6, m => G.gentong(m), .35); at(cx - 3.8, cy - 1.8, m => lebah(m), .4); at(cx - 3.8, cy - .5, m => lebah(m, 'green'), .4); at(cx - 3.3, cy + .9, m => G.lincak(m, 1.3), [0, 0, 1.3, .6]);
   for (const [u, v] of [[-6.6, 66], [0, 70.5], [-.4, 49], [-5.7, 41], [6.2, 47], [-9.5, 25.5], [3.6, 25.5]]) at(...S(u, v), m => G.lamp(m), .15);
+  // the glade has jobs of its own: mushrooms, palm sugar, butterflies, an archery range and more spice beds
+  at(-6.4, 10.2, m => T14.kumbung(m), [0, 0, 3.8, 2.7]); at(18.2, 17.2, m => T14.gulaAren(m), [0, 0, 3.6, 2.6]); at(15.5, 6.5, (m, r) => T14.kupu(m, r), 1.6); at(19.6, 36.6, m => T14.panahan(m), [0, -.3, 4.6, .4]); for (const [i, k] of ['jahe', 'kunyit'].entries()) at(1.4, 17.6 + i * 1.35, (m, r) => Q.rempah(m, r, 3.2, .9, k), [0, 0, 3.2, .9]);
   // one tidy spice plot beside the house and one below it; the rest stays forest, with a camp by the pond
   const plot = (u, v, w, l) => { const [x, y] = S(u, v); l.forEach((k, i) => at(x, y + i * 1.35, (m, r) => Q.rempah(m, r, w, .9, k), [0, 0, w, .9])); }; plot(8.8, 16.4, 3.6, ['jahe', 'kunyit', 'lada']);
   for (const [u, v] of [[-19.4, 25], [-20.4, 51.6]]) at(...S(u, v), (m, r) => G.tree(m, r, 'leaf', .9, { flower: .13, fr: 'red' }), .3);

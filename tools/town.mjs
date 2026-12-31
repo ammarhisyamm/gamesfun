@@ -2,6 +2,7 @@
 // mosque, smithy, stable and race track. Same renderer, sun and palette as everything else.
 import { mat, noise, rng, hash } from './render.mjs';
 import * as G from './models.mjs';
+import * as T14 from './tempat14.mjs';
 import { paver } from './jalan.mjs';
 import { hedge as hedge0 } from './jalan.mjs';
 import * as Q from './benda.mjs';
@@ -64,6 +65,7 @@ function simpang() { const { M, blocks, at } = builder(town);
   { const [x, y] = uv(-8, 54); at(x - 1.3, y - .6, m => Q.lapakBaca(m), [-.1, -.1, 2.7, .6]); } at(...uv(9.6, 53.4), m => Q.mejaCatur(m), .8); { const [x, y] = uv(-9.4, 70.6); at(x - 1.4, y, m => Q.gawang(m), [-.1, -.9, 2.9, .1]); } at(...uv(6, 36.8), m => Q.bingkai(m), [-.8, -.1, .8, .15]);
   for (const [u, v, r] of [[14.6, 51, 'gold']]) at(...uv(u, v), m => payung(m, r), .8); at(...uv(-24.6, 25), m => lebah(m), .4); at(...uv(24.4, 24.4), (m, r) => pergola(m, r, 3.2), 0); { const [x, y] = uv(24.4, 24.4); for (const i of [.05, 3.15]) for (const j of [0, 1.5]) blocks.push([x + i - .1, y + j - .1, x + i + .1, y + j + .1]); }
   for (const [u, v] of [[-11, 13], [24, 13.6], [-25.4, 38]]) at(...uv(u, v), (m, r) => G.tree(m, r, 'leaf', .85, { flower: .13, fr: 'red' }), .3); 
+  at(6, 29.4, (m, r) => T14.bumbu(m, r), [0, 0, 3.4, 3.3]); at(29.8, 8, m => T14.dapurUmum(m), [0, 0, 4.6, 2.7]);
   // wash place beside the mosque
   at(...uv(9.5, 21), m => { m.grp().box(-.9, -.5, 0, .9, .5, .5, W8, mat('blue', null, { o: .3 })); m.grp().box(-.9, -.56, .5, .9, -.44, 1.2, W8); for (const x of [-.5, 0, .5]) { m.cyl([x, -.44, .95], [x, -.2, .95], .04, .04, X.grey, { u: 6 }); } }, [-.9, -.55, .9, .5]);
   // paddock rail inside of the track, gate and flags

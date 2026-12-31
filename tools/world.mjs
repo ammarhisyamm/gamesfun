@@ -2,6 +2,7 @@
 // Handy axes: u = x - y (screen right), v = x + y (screen down). 1 tile = 32x16 px.
 import { Mesh, mat, render, noise, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
+import * as T14 from './tempat14.mjs';
 import { petak, jerami, gerobak, gudang, para, lebah, tiangcukur } from './kebun.mjs';
 import * as Q from './benda.mjs';
 import { streetD, paver, hedge, halte, rambu, ayunan } from './jalan.mjs';
@@ -57,6 +58,8 @@ export function village(opt = {}) {
   const plot = (x, y, o, side = 0) => { at(x, y, (m, r) => G.joglo(m, r, { size: [5, 4], bench: false, ...o }), [-.1, -.1, 5.1, 4.05]); for (const [q, c] of [[.6, 'pink'], [4.4, 'gold']]) at(x + q, y + 4.55, (m, r) => G.potted(m, r, c), .2);
     for (const [q, n] of [[-.4, 2.1], [3.3, 2.1]]) at(x + q, y + 5.35, m => hedge(m, n), [0, -.2, n, .2]); if (side) at(x + 5.75, y + .2, m => hedge(m, 5.1), [-.2, 0, .2, 5.1], PI2); };
   plot(19.9, 39.4, { wall: X.plank, door: X.green }, 1); plot(26.1, 39.4, { wall: X.creamW, door: X.red }); plot(20.2, 51.2, { wall: X.creamW, door: X.green, roof: mat('wood', X.roof.tex, { o: .5 }) }); plot(35.6, 51.2, { wall: X.weave, door: X.blue }, 1); plot(41.9, 51.2, { wall: X.creamW, door: X.violet, roof: mat('wood', X.roof.tex, { o: .5 }) }); plot(38.2, 30.2, { wall: X.plank, door: X.red });
+  // across the river: a catfish pond and a badminton court; on the terrace: sugar cane and its press
+  at(55, 31.6, m => T14.kolamLele(m), [-.1, -.1, 5.1, 3.1]); at(57.6, 25.6, m => T14.bulutangkis(m), [-.2, 2.35, 3.4, 2.65]); at(-1, 26, (m, r) => T14.tebu(m, r), [0, 0, 3.4, 1.7]); at(3, 22.6, m => T14.gilingan(m), [0, 0, 2, 2.3]);
   // bus stop on the main street, right by the crossroads
   at(29.95, 53.3, m => halte(m), [-.1, -3.75, 1.4, .1], -PI2); at(31.2, 49.1, m => rambu(m), .12, -PI2); at(26.6, 53, m => ayunan(m), [0, -.4, 2.4, .4]); at(26.4, 50.4, m => G.lincak(m, 1.6), [0, 0, 1.6, .6]);
   at(43.8, 42.6, m => G.lumbung(m), [0, 0, 2.8, 2.5]); at(23.6, 35.6, (m, r) => G.kamboja(m, r), .3); 

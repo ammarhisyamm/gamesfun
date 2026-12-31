@@ -2,6 +2,7 @@
 // Same renderer, sun and palette as everything else.
 import { mat, noise, rng, hash } from './render.mjs';
 import * as G from './models.mjs';
+import * as T14 from './tempat14.mjs';
 import { line, wob, uv, fleck, grass, ground, builder, nav, TEPI, tepian } from './places.mjs';
 import { streetD, paver, hedge, halte, rambu, angkot, ayunan } from './jalan.mjs';
 import { petak, rumahkaca, lebah, jerami, para, payung, sawahan, gerobak, kincir, pergola, gudang, toples } from './kebun.mjs';
@@ -47,6 +48,7 @@ function lahan(o = {}) { const lv = o.rumah || 1, keb = o.kebun || 1, own = i =>
   at(25.7, 10.2, m => rumahkaca(m, 4.6, 3), [-.1, -.1, 4.7, 3.1]); for (const [x, y, c] of [[32, 10.3, 'gold']]) at(x, y, m => lebah(m, c), .4);
   bed(29.2, 14.8, 3, 1.5, ['putih', 'mawar']); bed(29.2, 17, 3, 1.4, ['ungu', 'kuning']); bed(24.6, 16, 2.5, 1.5, ['merahjambu', 'biru'], { mix: 1 }); bed(1.4, 13.8, 2.8, 1.4, 'sayur'); bed(.6, 16.4, 3, 1.4, 'labu'); bed(-.2, 19, 3.2, 1.4, 'sayur');
   for (const [x, y, s] of [[34.6, 9.4, 1]]) at(x, y, m => jerami(m, s), .8); 
+  at(15.4, 33.8, m => T14.kompos(m), [-.1, -.1, 1.7, 1.3]);
   bed(33.4, 22.8, 3.2, 1.4, ['mawar', 'putih']); bed(33.4, 25, 3.2, 1.4, ['kuning', 'merahjambu']); at(33.4, 32.6, m => G.pos(m), [0, 0, 2.2, 2]); at(33.2, 27.6, (m, r) => pergola(m, r, 3.4), 0); for (const x of [33.2, 36.6]) for (const y of [27.6, 29.1]) B(x - .1, y - .1, x + .1, y + .1);
   bed(42.8, 23.4, 4.6, 1.5, 'matahari', { sx: .8 }); bed(43.4, 25.9, 4.2, 1.5, 'matahari', { sx: .8 }); at(43.8, 28.8, m => sawahan(m), .3);
   for (const [x, y, k] of [[20.4, 39.8, 'labu'], [20.4, 42.4, 'sayur'], [28.4, 39.8, 'stroberi'], [28.4, 42.4, 'labu']]) bed(x, y, 5.6, 1.5, k); at(26, 45.2, m => sawahan(m, 'blue'), .3);
@@ -101,6 +103,7 @@ function kota() { const P = { water: () => 9, height: () => 0, tex(x, y, z, px, 
   // terminal with bays
   put(8.4, 29.6, 8.4, 3, m => { M.lights ??= []; m.grp().box(-.1, -.1, 0, 8.5, 3.2, .18, X.stone, X.floor); m.grp().box(0, 0, .18, 8.4, 1.4, 2.2, mat('cream', p => p[2] < .9 ? ['blue', 0] : 0)); for (const x of [1.4, 4.2, 7]) win(m, x, 1, 1.4, 1.2, .8, X.blue); for (const x of [.15, 2.8, 5.6, 8.25]) m.box(x - .08, 2.9, .18, x + .08, 3.06, 2.2, X.wood); for (const x of [1, 4.6]) m.grp().box(x, 1.8, .5, x + 2.4, 2.3, .6, X.bambooY); m.grp(); G.tier(m, [-.4, -.4, 8.8, 3.6], 2.15, [1, 1.5, 7.4, 1.56], 3.1); m.grp(); G.sign(m, 'TERMINAL', 4.2, 3.4, 2.2, 3.9, X.blue); lantern(m, 2.1, 3, 1.7); lantern(m, 6.3, 3, 1.7); });
   at(12.6, 36.9, m => angkot(m, 'green'), [-1.8, -.8, 1.8, .8], PI / 2); at(18.6, 36.9, m => angkot(m, 'red'), [-1.8, -.8, 1.8, .8], PI / 2); at(20.6, 27.6, m => becak(m), .7, .6); at(28.6, 26.3, m => becak(m), .7, -1.2); at(23, 33.8, m => rambu(m), .12);
+  put(30, 28, 3, 2, m => T14.lapak(m));
   // night fair
   at(37.6, 31.6, m => bianglala(m), [-1.9, -1.1, 2.9, 1.2]); [['gold', 33.6, 38], ['pink', 41.3, 32.2]].forEach(([c, x, y]) => put(x, y, 2.6, 1.9, m => tenda(m, c)));
   { const pts = [[29.4, 31.4], [34.4, 28.4], [41.8, 30.4], [44, 35.6], [38.4, 37], [32.6, 36.6]]; for (const p of pts) at(...p, m => m.grp().cyl([0, 0, 0], [0, 0, 2.5], .06, .05, X.wood, { u: 6 }), .12); for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; let p = [...a, 2.45]; M.grp(); for (let k = 1; k <= 8; k++) { const t = k / 8, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 2.45 - Math.sin(t * PI) * .5]; M.cyl(p, q, .02, .02, X.dark, { u: 4 }); if (k % 2) { M.ell(q[0], q[1], q[2] - .12, .1, .1, .12, glow(['gold', 'pink', 'red'][k % 3], 4), { u: 7, v: 5 }); M.lights.push([q[0], q[1], q[2] - .8, .7]); } p = q; } } }
