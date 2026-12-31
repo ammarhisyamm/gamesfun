@@ -114,3 +114,4 @@ body:has(#talk:not([hidden])) #toasts,body:has(#modal:not([hidden])) #toasts{top
 
 #hud:has(#clock .sakit) #goal{margin-top:18px}
 @media(min-height:461px){body:has(#talk:not([hidden])):has(#clock .sakit) #toasts{top:calc(max(8px,env(safe-area-inset-top)) + 92px)}}
+.letter.surat{max-height:calc(100dvh - 130px);overflow-y:auto;touch-action:pan-y;display:grid;gap:10px;box-sizing:border-box;padding:16px 22px}.letter.surat p{margin:0}.surat .dari{display:flex;align-items:center;gap:12px}.surat .dari canvas{height:64px;width:auto;image-rendering:pixelated}.surat .dari small{color:var(--wood2);font-size:20px}.letter.surat .kutip{color:var(--wood2);font-size:21px}.surat .isi{display:flex;align-items:center;gap:8px;color:var(--red)}.surat h3{margin:6px 0 0;font-size:21px;font-weight:400;color:var(--wood2)}.surat .btn{width:100%;margin:0;white-space:normal;height:auto}.scroll.surat button.row{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}

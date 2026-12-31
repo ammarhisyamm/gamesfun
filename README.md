@@ -73,6 +73,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/ramai.js` | Version 10: post office, bank, street stalls, fish auction, turtle nest, campfire tales, stargazing, photos, the travel journal, people strolling the city |
 | `src/duduk.js` | Version 11: sitting, lying down, meals, prayer times and Friday prayer, sleeping villagers, illness and its cures |
 | `src/cerita12.js`, `src/ternak.js` | Version 12: long stories, birthdays, dislikes, achievements, rivals (text); livestock, greenhouse, contests, daily stock (logic) |
+| `src/surat.js` | Version 13: letters (mailbox at home, counter at the post office, answers that arrive two days later, festival invitations) |
 | `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
 | `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
