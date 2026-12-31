@@ -5,7 +5,7 @@ import * as G from './models.mjs';
 import { line, wob, uv, fleck, grass, ground, builder, nav } from './places.mjs';
 import { streetD, paver, hedge, halte, rambu, angkot, ayunan } from './jalan.mjs';
 import { petak, rumahkaca, lebah, jerami, para, payung, sawahan, gerobak, kincir, pergola, gudang, toples } from './kebun.mjs';
-import { glow, win, door, side, lantern, kandang, rail } from './town.mjs';
+import { glow, win, door, side, lantern, kandang, rail , lumbungTernak } from './town.mjs';
 import * as Q from './benda.mjs';
 const { X } = G, PI = Math.PI, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v)), inR = (x, y, r, m = 0) => x > r[0] - m && y > r[1] - m && x < r[2] + m && y < r[3] + m;
 
@@ -33,6 +33,10 @@ function lahan(o = {}) { const lv = o.rumah || 1, keb = o.kebun || 1, own = i =>
   // the stable and its paddock
   B(33.4, 11.9, 40, 15.5); if (o.kandang) { at(33.5, 12, m => kandang(m)); at(38.2, 16.6, m => { m.grp().box(0, 0, 0, 1.6, .6, .4, X.wood); m.box(.08, .08, .4, 1.52, .52, .42, mat('blue')); }); } else { M.grp(); for (const [x, y] of [[33.6, 12.1], [39.8, 12.1], [39.8, 15.3], [33.6, 15.3]]) at(x, y, m => m.grp().cyl([0, 0, 0], [0, 0, .6], .06, .05, X.bambooY, { u: 6 })); at(35, 13, m => { m.grp(); for (let i = 0; i < 5; i++) m.box(0, i * .22, 0, 2.4, i * .22 + .18, .1 + (i & 1) * .08, X.plank); }); at(38.6, 14, (m, r) => G.grassTuft(m, r)); at(37.6, 14.4, (m, r) => G.rock(m, r)); }
   for (const p of [[[33.2, 19.2], [33.2, 16]], [[42.2, 19.2], [42.2, 12.6], [40.6, 12.6]], [[33.2, 19.2], [35.6, 19.2]], [[37.8, 19.2], [40, 19.2], [42.2, 19.2]]]) { rail(M, p); for (let i = 1; i < p.length; i++) B(Math.min(p[i][0], p[i - 1][0]) - .1, Math.min(p[i][1], p[i - 1][1]) - .1, Math.max(p[i][0], p[i - 1][0]) + .1, Math.max(p[i][1], p[i - 1][1]) + .1); }
+  // a barn for cows and goats, with its own little pasture
+  B(13, 22.6, 17.2, 25.8); if (o.ternak) at(13, 22.6, m => lumbungTernak(m)); else { M.grp(); for (const [x, y] of [[13.1, 22.7], [17.1, 22.7], [17.1, 25.6], [13.1, 25.6]]) at(x, y, m => m.grp().cyl([0, 0, 0], [0, 0, .6], .06, .05, X.bambooY, { u: 6 })); at(14.2, 23.6, m => { m.grp(); for (let i = 0; i < 5; i++) m.box(0, i * .22, 0, 2.2, i * .22 + .18, .1 + (i & 1) * .08, X.plank); }); at(16.6, 24.9, (m, r) => G.grassTuft(m, r)); }
+  for (const p of [[[12.7, 26.2], [12.7, 29.7], [16.4, 29.7]], [[17.5, 27.7], [17.5, 29.7], [16.4, 29.7]]]) { rail(M, p); for (let i = 1; i < p.length; i++) B(Math.min(p[i][0], p[i - 1][0]) - .1, Math.min(p[i][1], p[i - 1][1]) - .1, Math.max(p[i][0], p[i - 1][0]) + .1, Math.max(p[i][1], p[i - 1][1]) + .1); }
+  at(13.3, 28.9, m => { m.grp().box(0, 0, 0, 1.5, .5, .34, X.wood); m.box(.08, .08, .34, 1.42, .42, .37, mat('gold')); }, [0, 0, 1.5, .5]);
   // orchard, pond bench, gate
   for (const [x, y] of [[8.6, 32.6], [12.6, 36.4], [8.6, 36.6], [14.4, 40.4], [12.8, 31.6]]) at(x, y, (m, r) => G.tree(m, r, 'leaf', .95, { flower: .1, fr: 'gold' }), .32); at(4.8, 21.9 - 7.4, (m, r) => { G.banana(m, r); (m.tanam ??= []).push(['pisang', ...m.P([0, 0, 0]).slice(0, 2), 0, 0]); }, .3); at(7, 13.6, (m, r) => { G.banana(m, r, 1, .9); (m.tanam ??= []).push(['pisang', ...m.P([0, 0, 0]).slice(0, 2), 0, 0]); }, .3); at(37.4, 26.6, m => G.lincak(m, 1.7), [0, 0, 1.7, .6]);
   at(48.6, 20.8, m => { m.push(0, 0, 0, 0, .8); G.gapura(m); m.pop(); }, 0, PI / 2); B(48.1, 18.8, 49.1, 19.9); B(48.1, 21.7, 49.1, 22.8);

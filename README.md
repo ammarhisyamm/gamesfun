@@ -2,7 +2,7 @@
 
 A light, cozy farming and story game set in Kampung Kenanga, an Indonesian village. Come home to Eyang Sari, wake up Grandpa's garden, make friends, and bring back *Sedekah Bumi*, the village harvest thanksgiving.
 
-![The home farm with every upgrade](docs/lahan-3.png)
+![The home farm with every upgrade](docs/lahan-4.png)
 
 ![The village and its crossroads](docs/village.png)
 
@@ -34,6 +34,10 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **One map:** all seven areas joined in one picture; tap an area to see its places and go there.
 - **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
 - **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
+- **Long stories:** six side stories of four or five steps, told by several people, that leave something changed: a busier warung, neighbours playing a duet, a heirloom in the museum, a night market, a cave behind the waterfall.
+- **Livestock and greenhouse:** buy chickens, goats and cows from Bayu, build and enlarge the barn, feed, pet and milk them. Your own greenhouse grows anything in any season.
+- **Birthdays and gifts:** parties for villagers and for you, and gifts people would rather not get.
+- **A reason to come back tomorrow:** daily stock at Ayu's shop, fishing and livestock contests, friendly five-day races with four villagers, achievements that people talk about.
 - **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
 - **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
@@ -68,6 +72,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/rumah8.js`, `src/masuk.js` | Rooms, new villagers, barber, plants to pick, heart moments, the map |
 | `src/ramai.js` | Version 10: post office, bank, street stalls, fish auction, turtle nest, campfire tales, stargazing, photos, the travel journal, people strolling the city |
 | `src/duduk.js` | Version 11: sitting, lying down, meals, prayer times and Friday prayer, sleeping villagers, illness and its cures |
+| `src/cerita12.js`, `src/ternak.js` | Version 12: long stories, birthdays, dislikes, achievements, rivals (text); livestock, greenhouse, contests, daily stock (logic) |
 | `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
 | `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
