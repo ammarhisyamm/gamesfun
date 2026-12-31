@@ -77,6 +77,10 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/isi14.js` | Tool levels, fish, new recipes, cooking steps, texts for the 14 new places |
 | `src/alat.js` | Tool levels, forge, fish log |
 | `src/obrol.js`, `src/obrol_run.js` | Villager lines and questions, and the no-repeat picker |
+| `src/isi15.js` | Who gives which recipe for what, how long animals take to grow, the opening memories |
+| `src/kandang15.js` | Hen house, barn and stable: feeding, water, sweeping, eggs, hatching, milking, growing up |
+| `src/resep15.js` | Recipes as notes, cooking them at home to learn them; small secrets (bridge, festival fishing) |
+| `src/awal15.js` | Name, birthday and the skippable opening memories |
 | `src/dapur.js` | Hands-on cooking: cut, grind, cook, pour, season; free cooking |
 | `src/tempat14.js` | What the 14 new places do |
 | `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
