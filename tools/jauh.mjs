@@ -5,7 +5,7 @@ import * as G from './models.mjs';
 import * as T14 from './tempat14.mjs';
 import { line, wob, uv, fleck, grass, ground, builder, nav, TEPI, tepian } from './places.mjs';
 import { streetD, paver, hedge, halte, rambu, angkot, ayunan } from './jalan.mjs';
-import { petak, rumahkaca, lebah, jerami, para, payung, sawahan, gerobak, kincir, pergola, gudang, toples } from './kebun.mjs';
+import { petak, gubuk, rangka, rumahkaca, lebah, jerami, para, payung, sawahan, gerobak, kincir, pergola, gudang, toples } from './kebun.mjs';
 import { glow, win, door, side, lantern, kandang, rail, lumbungTernak, kandangAyam } from './town.mjs';
 import * as Q from './benda.mjs';
 const { X } = G, PI = Math.PI, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v)), inR = (x, y, r, m = 0) => x > r[0] - m && y > r[1] - m && x < r[2] + m && y < r[3] + m;
@@ -14,13 +14,13 @@ const { X } = G, PI = Math.PI, fl = Math.floor, fr = v => v - fl(v), cl = (v, a,
 export const LADANG = [[18, 24, 6, 5], [26, 24, 6, 5], [18, 32, 6, 5], [26, 32, 6, 5]]; // plots; the first is yours from the start
 const LS = [[9.6, 20.8, 56, 20.8, 1.05]], LP = [[.62, [15, 17], [15, 20.8]], [.55, [25, 21], [25, 38]], [.5, [17, 30.5], [33.4, 30.5]], [.6, [36.6, 16], [36.6, 20.8]], [.5, [10.9, 21], [10.9, 26.6], [8.4, 27.4]], [.5, [25, 38], [34, 38], [38, 36]], [.5, [17, 30.5], [12, 33], [10.6, 36]], [.5, [28, 14.2], [28, 20.8]], [.45, [28, 16.6], [24, 13.6], [24, 9.6]], [.45, [27, 38], [27, 44.6]]];
 const lpath = (x, y) => Math.min(...LP.map(([w, ...p]) => line(x, y, p) - w)), pondL = (x, y) => (Math.hypot((x - y - 9.5) / 6.6, (x + y - 73) / 5.2) - 1) * 4.4;
-function lahan(o = {}) { const lv = o.rumah || 1, keb = o.kebun || 1, own = i => i == 0 || i == 1 && keb > 1 || i > 1 && keb > 2;
+function lahan(o = {}) { const lv = o.rumah ?? 0, keb = o.kebun || 1, own = i => i == 0 || i == 1 && keb > 1 || i > 1 && keb > 2;
   const P = { water: (x, y) => pondL(x, y) - wob(x, y, .6, .8), height(x, y) { return this.water(x, y) < 0 ? -.4 : x + y < 13 + wob(x, y, .35, 4) ? .9 : 0; }, tex(x, y, z, px, py) { const w = this.water(x, y); if (w < 0) { const d = -w; return ['water', d < .35 ? .4 : d < .9 ? -.4 : -1]; }
     for (let i = 0; i < 4; i++) { const [a, b, c, d] = LADANG[i]; if (!inR(x, y, [a, b, a + c, b + d], .12)) continue; if (own(i)) return ['soil', fleck(px, py, 9, 6, 3, .5) ? 1 : -.4]; const k = noise(x * 1.5, y * 1.5, 8); return k > .6 ? ['soil', .4 + (fleck(px, py, 9, 6, 3, .4) ? .8 : 0)] : ['grass', fleck(px, py, 7, 5, 2, .6) ? .7 : -1]; }
     const sd = streetD(LS, x, y); if (sd < 0) return paver(x, y, sd); const pd = lpath(x, y) + wob(x, y, 2, .22); if (pd < 0) return ['path', fleck(px, py, 11, 6, 31, .25) ? -.8 : noise(x * 1.4, y * 1.4, 6) > .7 ? .6 : 0]; if (sd < .1 || pd < .1) return ['grass', -1.2]; return grass(x, y, px, py); } };
   const { M, blocks, at } = builder(P, 1), B = (...b) => blocks.push(b);
   // the house grows in three steps; its footprint is reserved from the start
-  B(11, 11.4, 18.9, 17.1); B(19.3, 12.9, 23.6, 17.05);
+  if (lv) { B(11, 11.4, 18.9, 17.1); B(19.3, 12.9, 23.6, 17.05); } else { at(13, 13.4, (m, r) => gubuk(m, r), [-.2, -.2, 4.2, 3.4]); at(19.4, 14.2, (m, r) => { m.grp(); for (let i = 0; i < 3; i++) m.cyl([i * .36, 0, .17], [i * .36 + .1, 1.3, .17], .16, .16, X.wood, { u: 9, cap: mat('weave', null, { o: .4 }) }); }, [-.2, 0, 1, 1.4]); }
   if (lv == 1) { at(12, 12, (m, r) => G.joglo(m, r)); at(19.8, 14.4, m => { m.grp(); for (let i = 0; i < 7; i++) m.cyl([(i % 4) * .34 + (i > 3 ? .17 : 0), 0, .18 + (i > 3 ? .3 : 0)], [(i % 4) * .34 + (i > 3 ? .17 : 0), 1.5, .18 + (i > 3 ? .3 : 0)], .17, .17, X.wood, { u: 9, cap: mat('weave', null, { o: .4 }) }); }); }
   if (lv > 1) at(11.2, 11.6, (m, r) => G.joglo(m, r, { size: [7.6, 5.4], wall: lv > 2 ? X.creamW : X.plank, door: X.red }));
   if (lv == 2) { at(20.2, 15.4, m => G.lincak(m, 1.7)); }
@@ -44,7 +44,7 @@ function lahan(o = {}) { const lv = o.rumah || 1, keb = o.kebun || 1, own = i =>
   for (const [x, y] of [[19, 19.4], [10.8, 19.4], [27, 22.3], [32.2, 22.3], [44, 22.4], [24.2, 31.2], [34.4, 31.2], [47, 19.2]]) at(x, y, m => G.lamp(m), .15);
   // everything in the yard has a job: a glasshouse, beehives, an orchard in rows, kitchen beds, hay for the horse
   const bed = (x, y, w, d, k, q) => at(x, y, (m, r) => petak(m, r, w, d, k, q), [-.1, -.1, w + .1, d + .1]);
-  at(25.7, 10.2, m => rumahkaca(m, 4.6, 3), [-.1, -.1, 4.7, 3.1]); for (const [x, y, c] of [[32, 10.3, 'gold']]) at(x, y, m => lebah(m, c), .4);
+  if (o.kaca) at(25.7, 10.2, m => rumahkaca(m, 4.6, 3)); else { at(25.7, 10.2, m => rangka(m, 4.6, 3)); } B(25.6, 10.1, 30.4, 13.3); for (const [x, y, c] of [[32, 10.3, 'gold']]) at(x, y, m => lebah(m, c), .4);
   bed(29.2, 14.8, 3, 1.5, 'rumput'); bed(29.2, 17, 3, 1.4, ['ungu', 'kuning']); bed(24.6, 16, 2.5, 1.5, ['merahjambu', 'biru'], { mix: 1 }); bed(1.4, 13.8, 2.8, 1.4, 'sayur'); bed(.6, 16.4, 3, 1.4, 'labu');
   for (const [x, y, s] of [[34.6, 9.4, 1]]) at(x, y, m => jerami(m, s), .8); 
   at(15.4, 33.8, m => T14.kompos(m), [-.1, -.1, 1.7, 1.3]);
@@ -60,7 +60,7 @@ function lahan(o = {}) { const lv = o.rumah || 1, keb = o.kebun || 1, own = i =>
 function hutan(P, M, blocks, at, o) { const r = rng(o.seed), pl = [], n0 = blocks.length, ok = (x, y, m) => P.water(x, y) > m && o.free(x, y, m) && !blocks.slice(0, n0).some(b => inR(x, y, b, m + .3));
   for (let i = 0; i < 15000; i++) { const u = (r() - .5) * 74, v = r() * 104 - 4, [x, y] = uv(u, v), k = r(), a = r(), edge = Math.max((Math.abs(u) - o.u0) / 5, (o.v0 - v) / 5, (v - o.v1) / 5), big = edge > TEPI * .8 && k < cl(.3 + edge, 0, 1), patch = noise(x * .3, y * .3, o.seed); if (!big && k < (patch > .55 ? .88 : .985)) continue; const m = big ? 1.1 : .4, sp = big ? 1.75 : .8; if (!ok(x, y, m) || pl.some(p => Math.hypot(p[0] - x, p[1] - y) < (sp + p[2]) / 1.85)) continue; pl.push([x, y, sp]);
     big ? at(x, y, (n, q) => o.pine && (a < .7 || a > .9) ? cemara(n, q) : a < .4 ? G.tree(n, q, 'leaf', 1 + q() * .2) : a < .9 ? G.tree(n, q, 'lime', .95) : G.palm(n, q), .32) : at(x, y, () => 0); } }
-export const cemara = (M, R) => { const s = .9 + R() * .35; M.push(0, 0, 0, R() * 6, s); M.grp().cyl([0, 0, 0], [0, 0, 1.2], .16, .12, X.wood, { u: 8 }); for (let i = 0; i < 4; i++) { const z = .8 + i * .85, q = 1.15 - i * .24; M.grp(); for (let k = 0; k < 34; k++) { const a = R() * 6.28, t = .35 + R() * .65; M.leaf([Math.cos(a) * q * t * .3, Math.sin(a) * q * t * .3, z + .75 * (1 - t * .3)], [Math.cos(a), Math.sin(a), -.5], q * (.7 + R() * .4), .2, mat(R() < .25 ? 'lime' : 'leaf', null, { thin: 1, o: (R() - .5) * .8 }), .1); } M.cyl([0, 0, z], [0, 0, z + 1.1], q * .75, .05, mat('leaf', null, { o: -.8 }), { u: 12 }); } M.pop(); };
+export const cemara = (M, R) => { const s = .9 + R() * .35; M.push(0, 0, 0, R() * 6, s); M.grp().cyl([0, 0, 0], [0, 0, 1.2], .16, .12, X.wood, { u: 8 }); for (let i = 0; i < 4; i++) { const z = .8 + i * .85, q = 1.15 - i * .24; M.grp(); for (let k = 0; k < 34; k++) { const a = R() * 6.28, t = .35 + R() * .65; M.leaf([Math.cos(a) * q * t * .3, Math.sin(a) * q * t * .3, z + .75 * (1 - t * .3)], [Math.cos(a), Math.sin(a), -.5], q * (.7 + R() * .4), .2, mat(R() < .25 ? 'palem' : 'palem', null, { thin: 1, o: (R() - .5) * .8 }), .1); } M.cyl([0, 0, z], [0, 0, z + 1.1], q * .75, .05, mat('palem', null, { o: -.8 }), { u: 12 }); } M.pop(); };
 
 // ---------- Kota Cakra, the town at the end of the bus line ----------
 const KS = [[25, -8, 25, 60, 1.9], [-20, 23, 60, 23, 1.9], [-8, 36.6, 23.4, 36.6, 1.3], [-20, 6.4, 60, 6.4, 1.2], [-8, 50, 60, 50, 1.5], [49, -8, 49, 60, 1.6]], KP = [6, 16.4, 21.4, 20.2];

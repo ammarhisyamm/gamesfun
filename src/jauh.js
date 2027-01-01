@@ -59,7 +59,7 @@ Object.assign(ASAL, { teh: 'kebunteh', tehmelati: 'rumahteh', roti: 'roti' });
 
 // ---------- places, grouped by the part of the world they are in ----------
 const DAERAH = [['lahan', ['Tanah Akung', 'Home farm']], ['desa', ['Desa', 'Village']], ['simpang', ['Simpang', 'Simpang']], ['pantai', ['Pantai', 'Beach']], ['candi', ['Pondok', 'Cottage']], ['kota', ['Kota', 'City']], ['gunung', ['Lembah', 'Valley']]];
-Object.assign(TEMPAT.find(p => p.id == 'kebun'), { sc: 'lahan', r: 5.5, at: [21, 30.4] }); Object.assign(TEMPAT.find(p => p.id == 'rumah'), { sc: 'lahan', r: 5, at: [15, 18.4], f: ['Tidur, masak, ganti baju. Papan di samping sumur untuk memperbesar rumah dan kebun.', 'Sleep, cook, change clothes. Use the board by the well to grow the house and garden.'] });
+Object.assign(TEMPAT.find(p => p.id == 'kebun'), { sc: 'lahan', r: 5.5, at: [21, 30.4] }); Object.assign(TEMPAT.find(p => p.id == 'rumah'), { sc: 'lahan', r: 5, at: [15, 18.4], f: ['Tidur, ganti baju, dan simpan kenangan. Papan di samping sumur untuk memperbesar rumah dan kebun.', 'Sleep, change clothes, keep your memories. Use the board by the well to grow the house and garden.'] });
 TEMPAT.splice(2, 0,
   { id: 'kandangku', sc: 'lahan', r: 5, at: [36.7, 19.9], n: ['Kandang kuda', 'Horse stable'], f: ['Rumah untuk kudamu. Mas Bayu di Simpang tahu cara mendapatkannya.', 'A home for your horse. Bayu in Simpang knows how to get one.'], i: 'kuda' },
   { id: 'halte', at: [31.9, 55.4], n: ['Perempatan dan halte', 'Crossroads and bus stop'], f: ['Naik angkot ke Kota Cakra atau Lembah Teh, dan ambil titipan paket.', 'Take the minibus to Kota Cakra or Tea Valley, and pick up parcels.'], i: 'angkot' });
@@ -76,7 +76,7 @@ TEMPAT.push(
 // whose house is whose: [owner, door x, y, what they might hand you]
 const RUMAHWARGA = [['karto', 22.4, 43.9, 'jagung'], ['jaka', 28.6, 43.9, 'mangga'], ['seno', 22.7, 55.7, 'kolak'], ['umar', 38.1, 55.7, 'ikan'], ['asep', 44.4, 55.7, 'roti'], ['ratna', 40.7, 34.7, 'cabai']];
 // what can be built at home: price, wood, what must come first
-const BANGUN = {
+let BANGUN = {
   rumah2: [18000, 12, null, ['Perbesar rumah', 'Bigger house'], ['Ruang baca dan sofa rotan', 'A reading corner and rattan sofa'], 'rumah'],
   rumah3: [42000, 26, 'rumah2', ['Rumah joglo besar', 'Grand joglo house'], ['Sayap baru dengan alat tenun', 'A new wing with a loom'], 'rumah'],
   kebun2: [8000, 6, null, ['Buka kebun kedua', 'Open a second garden'], ['30 petak lagi untuk ditanami', '30 more plots to plant'], 'cangkul'],

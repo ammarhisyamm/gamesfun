@@ -27,6 +27,10 @@ export const RAMPS = {
   snow:    ['#6f7ba8','#9db0d2','#c9d9ea','#ecf3f7','#ffffff'],
   white:   ['#7b86a3','#a9b4c6','#d3dadd','#f1f3ee','#ffffff'],
   grey:    ['#5d5a7c','#8886a0','#aeabbc','#d6d2d6','#f6f3ee'],
+  // plants that follow the calendar on their own: blossom trees, fruit, and evergreens that never turn
+  bungur:  ['#25505a','#2f7a52','#57a043','#8cc63f','#cfe65c'],
+  buah:    ['#844534','#ba6c30','#dd9630','#f7c544','#ffec8c'],
+  palem:   ['#1f4046','#2b6350','#469044','#7ab83e','#c0da58'],
 };
 export const NAMES = Object.keys(RAMPS);
 export const COLORS = [[0,0,0]];

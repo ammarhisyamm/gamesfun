@@ -4,14 +4,6 @@ Object.assign(ITEMS, {
   esputer: [['Es puter', 'Es puter'], 8200], dadarjagung: [['Dadar jagung', 'Corn fritters'], 7000], lumpia: [['Lumpia rebung', 'Bamboo shoot rolls'], 5800], pisanggoreng: [['Pisang goreng', 'Banana fritters'], 6400], acar: [['Acar segar', 'Fresh pickles'], 6200], rujak: [['Rujak mangga', 'Mango rujak'], 5600],
 });
 Object.assign(BARU, { esputer: { kelapa: 1, susu: 1 }, dadarjagung: { jagung: 1, telur: 1 }, lumpia: { rebung: 1, telur: 1 }, pisanggoreng: { pisang: 1, beras: 1 }, acar: { kol: 1, cabai: 1 }, rujak: { mangga: 1, cabai: 1 } }); Object.assign(RECIPES, BARU);
-Object.assign(CARA, {
-  esputer: { s: [['potong', 'kelapa'], ['masak', 'panci', ['susu', 'kelapa'], 1.4], ['tuang', 'susu'], ['rasa']], r: [1, 3, 0, 0] },
-  dadarjagung: { s: [['potong', 'jagung'], ['masak', 'wajan', ['telur', 'jagung'], .8], ['rasa']], r: [2, 1, 0, 1] },
-  lumpia: { s: [['potong', 'rebung'], ['masak', 'wajan', ['telur', 'rebung'], 1.2], ['rasa']], r: [2, 1, 0, 1] },
-  pisanggoreng: { s: [['potong', 'pisang'], ['masak', 'wajan', ['beras', 'pisang'], .8], ['rasa']], r: [1, 2, 0, 0] },
-  acar: { s: [['potong', 'kol'], ['potong', 'cabai'], ['rasa']], r: [1, 2, 3, 1] },
-  rujak: { s: [['potong', 'mangga'], ['ulek', 'cabai'], ['rasa']], r: [1, 3, 2, 3] },
-});
 PETIK.rumput = 'pakan';
 NPCS.dimas.likes.push('esputer', 'pisanggoreng'); NPCS.bayu?.likes.push('esputer');
 

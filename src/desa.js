@@ -36,7 +36,7 @@ const HUJAN = { karto: [44.4, 45.7, 0, 'desa'], jaka: [16.2, 24.6, 7, 'desa'], d
 // every place, and why you would go there
 const TEMPAT = [
   { id: 'kebun', at: [35, 50.4], n: ['Kebun Akung', 'Grandpa\u2019s garden'], f: ['Tanam dan panen. Hasilnya taruh di peti panen, uangnya datang besok pagi.', 'Grow and harvest. Drop crops in the harvest box and get paid next morning.'], i: 'cangkul' },
-  { id: 'rumah', at: [27, 50.4], n: ['Rumah Eyang', 'Eyang\u2019s house'], f: ['Tidur, masak, ganti baju. Ambil telur di kandang.', 'Sleep, cook, change clothes. Collect eggs from the coop.'], i: 'nasi' },
+  { id: 'rumah', at: [27, 50.4], n: ['Rumah Eyang', 'Eyang\u2019s house'], f: ['Tidur, ganti baju, dan simpan kenangan. Ambil telur di kandang.', 'Sleep, change clothes, keep your memories. Collect eggs from the coop.'], i: 'nasi' },
   { id: 'warung', at: [31.2, 22.8], n: ['Warung Bu Ratna', 'Bu Ratna\u2019s warung'], f: ['Beli bibit dan alat, jual hasil kebun.', 'Buy seeds and tools, sell your produce.'], i: 'b_kangkung' },
   { id: 'alun', at: [33.6, 28.6], n: ['Alun-alun', 'Village square'], f: ['Papan pesanan warga, bayarannya lebih tinggi. Pasar dan lomba juga di sini.', 'The request board pays more than the shop. Markets and contests happen here.'], i: 'surat' },
   { id: 'pendopo', at: [17.4, 25], n: ['Pendopo', 'Pendopo'], f: ['Latihan gamelan dengan memukul gong. Hati Jaka dan Laras naik.', 'Strike the gong to practise gamelan. Jaka and Laras grow closer to you.'], i: 'gunungan' },

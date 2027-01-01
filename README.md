@@ -13,7 +13,7 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Phone and tablet:** joystick to walk, the red button to use whatever is nearby. Tapping a place, person or plot also works, and so does holding a finger on the ground.
 - **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
 - **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
-- **Home farm:** Eyang's house, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (two steps), more garden (two steps) and bamboo spouts that water it.
+- **Home farm:** Eyang's house, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (three steps), more garden (two steps) and bamboo spouts that water it.
 - **Minibus:** from the stop at the crossroads to Kota Cakra (bookshop, bakery, clothes, herb shop, theatre, ferris wheel) and Lembah Teh (tea picking, hot spring, tea house, lake). It also carries parcels.
 - **Stories you decide:** three side stories end the way you choose, and the choice changes routines, events and prices.
 - **Places:** the village, the beach past the south gate, and the spice forest up the hill. Four pages of Grandpa's journal are hidden out there.
@@ -21,7 +21,10 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Village life:** twenty people follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
 - **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
-- **Four seasons:** seven days each, with their own colours, weather and crops. Winter brings mountain snow.
+- **A year of twelve months:** January to December, seven days each, one season per quarter. Trees blossom, fruit, turn red and go bare; beds, crops, weather and events change with them. Crops wither when their season ends unless they grow in the greenhouse.
+- **Start from nothing:** a one-room hut and an overgrown yard. Clear it, build the wooden house, the room for two and the family wing; marriage and a child follow.
+- **One tap:** fishing, milking, serving, climbing and the rest are a single tap when the sign appears. Cooking is instant, and dishes you have not learned show as ??????.
+- **Guide:** eight short steps for a first day, skippable at any time.
 - **Grandpa's secret:** a mystery in five chapters. Eight clues can be found in any order, each at its own place, hour or weather. Your decision leads to one of four endings, one of them hidden.
 - **Heart scenes:** forty short scenes that start by themselves when hearts, place, hour and weather fit. The villagers menu hints at the next one. Choices are remembered in later scenes.
 - **Festival year:** flower festival, beach festival, fireworks, harvest, autumn music, snow, Lebaran (Eid) and New Year's Eve, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
@@ -74,14 +77,18 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/duduk.js` | Version 11: sitting, lying down, meals, prayer times and Friday prayer, sleeping villagers, illness and its cures |
 | `src/cerita12.js`, `src/ternak.js` | Version 12: long stories, birthdays, dislikes, achievements, rivals (text); livestock, greenhouse, contests, daily stock (logic) |
 | `src/surat.js` | Version 13: letters (mailbox at home, counter at the post office, answers that arrive two days later, festival invitations) |
-| `src/isi14.js` | Tool levels, fish, new recipes, cooking steps, texts for the 14 new places |
+| `src/isi14.js` | Tool levels, fish, new recipes, texts for the 14 new places |
 | `src/alat.js` | Tool levels, forge, fish log |
 | `src/obrol.js`, `src/obrol_run.js` | Villager lines and questions, and the no-repeat picker |
 | `src/isi15.js` | Who gives which recipe for what, how long animals take to grow, the opening memories |
 | `src/kandang15.js` | Hen house, barn and stable: feeding, water, sweeping, eggs, hatching, milking, growing up |
 | `src/resep15.js` | Recipes as notes, cooking them at home to learn them; small secrets (bridge, festival fishing) |
 | `src/awal15.js` | Name, birthday and the skippable opening memories |
-| `src/dapur.js` | Hands-on cooking: cut, grind, cook, pour, season; free cooking |
+| `src/dapur.js` | Cooking: recipe list, locked dishes, free mixing |
+| `src/bulan16.js`, `src/musim16.js` | The calendar, festivals by month, what grows when, seasonal plants |
+| `src/rumah16.js` | From hut to family house: building scenes, debris, baby, old saves |
+| `src/satu16.js` | One-tap interactions and fishing |
+| `src/panduan16.js` | The skippable guide |
 | `src/tempat14.js` | What the 14 new places do |
 | `tools/benda.mjs` | Objects that belong to each place (stalls, tents, telescope, volleyball net and so on) |
 | `tools/ruang.mjs`, `tools/dinding.mjs` | The rooms and their walls |
