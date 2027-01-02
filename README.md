@@ -1,6 +1,6 @@
-# Pulang Kampung
+# Dukuh Senja
 
-A light, cozy farming and story game set in Kampung Kenanga, an Indonesian village. Come home to Eyang Sari, wake up Grandpa's garden, make friends, and bring back *Sedekah Bumi*, the village harvest thanksgiving.
+A light, cozy farming and story game set in Dukuh Senja, a terraced village between hills and sea in Indonesia. You leave the city for your grandfather Mbah Wirya's land, and have three years to restore it before the village decides whether to sell to a villa developer. The world and story follow the owner's own story bible.
 
 ![The home farm with every upgrade](docs/lahan-4.png)
 
@@ -13,27 +13,28 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Phone and tablet:** joystick to walk, the red button to use whatever is nearby. Tapping a place, person or plot also works, and so does holding a finger on the ground.
 - **Laptop:** arrows or WASD to walk, space to act, 1 to 6 to choose seeds, B for bag, Q for story, K for calendar.
 - **Weekly events:** morning market, night watch, kite contest, beach picnic, gamelan practice. The calendar on the wall at home lists the week.
-- **Home farm:** Eyang's house, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (three steps), more garden (two steps) and bamboo spouts that water it.
-- **Minibus:** from the stop at the crossroads to Kota Cakra (bookshop, bakery, clothes, herb shop, theatre, ferris wheel) and Lembah Teh (tea picking, hot spring, tea house, lake). It also carries parcels.
+- **Home farm:** Mbah Wirya's joglo, chickens, a pond, a horse stable and a garden on one large property. The board by the well builds a bigger house (three steps), more garden (two steps) and bamboo spouts that water it.
+- **Minibus:** from the stop at the crossroads to Kota Cakra (bookshop, bakery, clothes, herb shop, theatre, ferris wheel) and Lereng Kopi (coffee and tea picking, the Randu tree, hot spring, tea house, lake). It also carries parcels.
 - **Stories you decide:** three side stories end the way you choose, and the choice changes routines, events and prices.
 - **Places:** the village, the beach past the south gate, and the spice forest up the hill. Four pages of Grandpa's journal are hidden out there.
 - **Every place has a job:** harvest box by the garden (paid next morning), request board in the square, rice mill at the barn, shawls at Laras's house, fish stall and drying rack at the beach, jamu in the spice forest. The map in the menu explains each one, shows who is there and takes you there.
 - **Village life:** twenty people follow an hourly routine (`src/desa.js`), shelter from rain, greet you and chat with each other. Side stories unfold as you get to know them.
 - **Light:** cloud shadows, low sun shafts, a lantern at night, the lighthouse beam. All still use the one palette.
-- **Simpang Kenanga:** Ayu's shop, dr. Tari's clinic, the village mosque, Togar's smithy, and Bayu's stable with a race track.
+- **Simpang Senja:** Ayu's shop, Nadia's Posyandu, the village mosque, Kang Taufik's smithy, and Bayu's stable with a race track.
 - **A year of twelve months:** January to December, seven days each, one season per quarter. Trees blossom, fruit, turn red and go bare; beds, crops, weather and events change with them. Crops wither when their season ends unless they grow in the greenhouse.
 - **Start from nothing:** a one-room hut and an overgrown yard. Clear it, build the wooden house, the room for two and the family wing; marriage and a child follow.
 - **One tap:** fishing, milking, serving, climbing and the rest are a single tap when the sign appears. Cooking is instant, and dishes you have not learned show as ??????.
 - **Guide:** eight short steps for a first day, skippable at any time.
 - **Grandpa's secret:** a mystery in five chapters. Eight clues can be found in any order, each at its own place, hour or weather. Your decision leads to one of four endings, one of them hidden.
-- **Heart scenes:** forty short scenes that start by themselves when hearts, place, hour and weather fit. The villagers menu hints at the next one. Choices are remembered in later scenes.
-- **Festival year:** flower festival, beach festival, fireworks, harvest, autumn music, snow, Lebaran (Eid) and New Year's Eve, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
+- **Heart scenes:** forty short scenes that start by themselves when closeness, place, hour and weather fit. The villagers menu hints at the next one. Choices are remembered in later scenes.
+- **Main story:** sixteen chapters over three years, eight polaroid clues to the missing page 36, a village assembly with three outcomes, and a fourth ending for two.
+- **Festival year:** twelve festivals from the New Year prayer to Year's End on the hilltop, plus Lebaran, on fixed dates, with a programme, an activity, a keepsake and a hidden scene each.
 - **Chance meetings:** fourteen small encounters that depend on weather, season and hour.
-- **Hearts:** every villager has their own hearts, favourite gifts and birthday. Play as a girl or a boy: a boy can court Tari, Ayu, Mei and Euis, a girl can court Bayu, Umar, Rangga and Damar. Every heart gained brings a small moment, with full scenes at 2, 5 and 8 hearts.
+- **Rasa Pulang:** five stages from Stranger to Lifelong Friend. Every villager has favourite gifts and a birthday. Play as a girl or a boy: a boy can court Nadia, Laras, Sekar, Ayu and Mei, a girl can court Rama, Bayu, Rangga and Damar. Every heart gained brings a small moment, with full scenes at 2, 5 and 8 hearts.
 - **Walk in:** 22 buildings have a room behind the door, with the owner inside at work and things to use: cook, bake, forge, rest, read, strike the drum, visit neighbours.
 - **Pick anything that sparkles:** beds, pots and fruit trees grow back after four days. Fruit follows the season. Finds fly straight into the bag.
 - **Barber:** four hairstyles and seven hair colours at Pangkas Rapi.
-- **Sound:** recorded effects for tools, animals, doors, footsteps (soil, wood, snow), and a background for each place: morning birds, night crickets, rain, sea, town, mountain wind.
+- **Sound:** recorded effects for tools, animals, doors, footsteps (soil, wood), and a background for each place: morning birds, night crickets, rain, sea, town, mountain wind.
 - **One map:** all seven areas joined in one picture; tap an area to see its places and go there.
 - **Contests and events:** horse race, greasy pole climb, cooking contest, lantern night.
 - **Upgrades:** axe, hoe, watering can, wardrobe, television and your own horse. New recipes come from friends and TV.
@@ -41,7 +42,7 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 - **Livestock and greenhouse:** buy chickens, goats and cows from Bayu, build and enlarge the barn, feed, pet and milk them. Your own greenhouse grows anything in any season.
 - **Birthdays and gifts:** parties for villagers and for you, and gifts people would rather not get.
 - **A reason to come back tomorrow:** daily stock at Ayu's shop, fishing and livestock contests, friendly five-day races with four villagers, achievements that people talk about.
-- **At home:** cook, eat with Eyang, change clothes, tune the radio, water the plant, and place decorations bought at the market.
+- **At home:** cook, change clothes, tune the radio, water the plant, and place decorations bought at the market.
 - **Settings:** larger text, a plainer font, camera distance, joystick and motion effects.
 - Indonesian and English, switchable at any time.
 
@@ -49,11 +50,11 @@ Open `dist/index.html` in a browser. It is one file with no server and no instal
 
 ![Kota Cakra](docs/kota.png)
 
-![Lembah Teh](docs/gunung.png)
+![Lereng Kopi](docs/gunung.png)
 
 ![The beach](docs/pantai.png)
 
-![Simpang Kenanga](docs/simpang.png)
+![Simpang Senja](docs/simpang.png)
 
 ![The spice forest](docs/candi.png)
 
@@ -66,7 +67,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/palette.mjs` | The shared colours |
 | `tools/render.mjs` | Shapes to pixel art: light, shadow, outline |
 | `tools/models.mjs`, `characters.mjs`, `items.mjs` | Buildings, plants, people, animals, crops, icons |
-| `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and spice forest; Simpang Kenanga; home farm, city and tea valley; roads and minibus |
+| `tools/world.mjs`, `places.mjs`, `town.mjs`, `jauh.mjs`, `jalan.mjs` | Village map and house interior; beach and spice forest; Simpang Senja; home farm, city and tea valley; roads and minibus |
 | `src/story.js` | Every line of story and interface text, `[Indonesian, English]` |
 | `src/desa.js`, `src/hidup.js`, `src/jauh.js` | Places, routines, villagers, seasons, crops, recipes, events |
 | `src/babad.js`, `src/babad_run.js` | Grandpa's secret, heart scenes, festivals, chance meetings: the text, and what runs it |
@@ -103,6 +104,7 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/isi18.mjs` | Art for version 18: sheep, kids, crops, items, spinning wheel, chest, stall |
 | `tools/rumah19.mjs` | The seven homes of the villagers: floor plans with a kitchen, dining table, bedroom and a corner for their trade |
 | `src/pasangan19.js` | Heart colours for marriage candidates only, lines per colour, yard signs, fridges, the winter gift day, the egg order |
+| `src/senja20.js`, `src/senja20_run.js`, `tools/senja20.mjs` | Dukuh Senja: chapters, clues, endings, festivals, crops, dishes, legends; the village assembly and old-save migration; new art |
 
 ## Change it
 

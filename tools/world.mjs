@@ -6,6 +6,7 @@ import * as T14 from './tempat14.mjs';
 import { petak, jerami, gerobak, gudang, para, lebah, tiangcukur } from './kebun.mjs';
 import * as Q from './benda.mjs';
 import { streetD, paver, hedge, halte, rambu, ayunan, halaman } from './jalan.mjs';
+import { payung } from './kebun.mjs';
 import { alat19, ubin } from './ruang.mjs';
 const { X } = G, fl = Math.floor, fr = v => v - fl(v), cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const W = 1408, H = 1024, OX = 704, OY = 40, ZS = 19.5959;
@@ -58,7 +59,7 @@ export function village(opt = {}) {
   // --- the housing blocks around the crossroads
   const pekarangan = (x, y, nama, cat, bunga) => { at(x, y, m => halaman(m, nama, cat), 0); blocks.push([x - .2, y + 4, x - .1, y + 5.55], [x + 5.1, y + 4, x + 5.2, y + 5.55], [x - .2, y + 5.44, x + 1.7, y + 5.56], [x + 3.3, y + 5.44, x + 5.2, y + 5.56]); bunga.forEach((k, i) => at(x + (i ? 3.5 : .15), y + 4.5, (m, r) => petak(m, r, 1.35, .7, k), [0, 0, 1.35, .7])); };
   const plot = (x, y, o, ...w) => { at(x, y, (m, r) => G.joglo(m, r, { size: [5, 4], bench: false, ...o }), [-.1, -.1, 5.1, 4.05]); pekarangan(x, y, ...w); }, sirap = mat('wood', X.roof.tex, { o: .5 });
-  plot(19.9, 39.4, { wall: X.plank, door: X.green }, 'KARTO', 'cream', ['sayur', 'kuning']); plot(26.1, 39.4, { wall: X.creamW, door: X.red }, 'JAKA', 'green', ['mawar', 'putih']); plot(20.2, 51.2, { wall: X.creamW, door: X.green, roof: sirap }, 'SENO', 'red', ['ungu', 'kuning']); plot(35.6, 51.2, { wall: X.weave, door: X.blue }, 'UMAR', 'blue', ['biru', 'putih']); plot(41.9, 51.2, { wall: X.creamW, door: X.violet, roof: sirap }, 'ASEP', 'gold', ['sayur', 'merahjambu']); plot(38.2, 30.2, { wall: X.plank, door: X.red }, 'RATNA', 'pink', ['merahjambu', 'mawar']);
+  plot(19.9, 39.4, { wall: X.plank, door: X.green }, 'KARTO', 'cream', ['sayur', 'kuning']); plot(26.1, 39.4, { wall: X.creamW, door: X.red }, 'JAKA', 'green', ['mawar', 'putih']); plot(20.2, 51.2, { wall: X.creamW, door: X.green, roof: sirap }, 'SENO', 'red', ['ungu', 'kuning']); plot(35.6, 51.2, { wall: X.weave, door: X.blue }, 'RAMA', 'blue', ['biru', 'putih']); plot(41.9, 51.2, { wall: X.creamW, door: X.violet, roof: sirap }, 'ASEP', 'gold', ['sayur', 'merahjambu']); plot(38.2, 30.2, { wall: X.plank, door: X.red }, 'LASTRI', 'pink', ['merahjambu', 'mawar']);
   // across the river: a catfish pond and a badminton court; on the terrace: sugar cane and its press
   at(55, 31.6, m => T14.kolamLele(m), [-.1, -.1, 5.1, 3.1]); at(57.6, 25.6, m => T14.bulutangkis(m), [-.2, 2.35, 3.4, 2.65]); at(-1, 26, (m, r) => T14.tebu(m, r), [0, 0, 3.4, 1.7]); at(3, 22.6, m => T14.gilingan(m), [0, 0, 2, 2.3]);
   // bus stop on the main street, right by the crossroads
@@ -72,10 +73,9 @@ export function village(opt = {}) {
   at(29, 18.6, (m, r) => G.warung(m, r), [-.1, -.1, 4.5, 2.5]); at(27.2, 21.7, m => G.table(m, .5), .75); 
   at(34.6, 31, m => G.lincak(m, 1.7), [0, 0, 1.7, .6]); at(8, 32, (m, r) => { G.joglo(m, r, { size: [5, 4], wall: X.creamW, door: X.red, bench: false }); }, [-.1, -.1, 5.1, 4.05]); at(12.2, 36.55, m => tiangcukur(m), .2); at(14.1, 37.1, m => { m.grp(); for (const s of [-.85, .85]) m.cyl([s, -.03, 0], [s, -.03, 1.7], .06, .05, X.wood, { u: 6 }); G.sign(m, 'CUKUR', 0, 0, 1, 2.1, X.wood); }, [-1, -.2, 1, .2]); at(7.6, 36.5, m => G.lincak(m, 1.3), [0, 0, 1.3, .6]); at(36.2, 39.6, m => G.pos(m), [0, 0, 2.2, 2], 0); at(33, 62.5, m => G.gapura(m), 0); blocks.push([30.6, 62, 31.85, 63], [34.15, 62, 35.4, 63]);
   for (const [x, y] of [[25.3, 23.4], [35.6, 28.2], [24.6, 32.9], [35.1, 38.6], [31.3, 42.6], [35, 49], [35.1, 56.6], [31, 60.4], [35.2, 66], [20, 32.8], [19.6, 45], [16.4, 49], [19.6, 56.8], [42.6, 45], [46.6, 22.4], [50.6, 48.4], [11.2, 30], [12.6, 45], [42.6, 38.4]]) at(x, y, m => G.lamp(m), .15);
-  // --- batik house across the river
-  at(46, 12.6, (m, r) => G.joglo(m, r, { size: [5, 4], wall: X.creamW, door: X.blue }), [-.1, -.1, 5.1, 4.05]); pekarangan(46, 12.6, 'LARAS', 'violet', ['ungu', 'biru']);
-  at(52, 17.4, m => G.jemuran(m, 0, [mat('blue', G.kawung('blue')), mat('violet', G.parang('violet')), mat('red', G.kawung('red')), mat('green', G.parang('green'))]), [0, -.1, 4.4, .1]); 
-  at(44.6, 18, m => G.batikFrame(m, mat('cream', G.kawung('cream', .36, 'wood'))), [0, -.2, 1.2, .2]); at(49.9, 19.4, (m, r) => G.potted(m, r, 'violet'), .2);
+  // --- the Kala Hujan café across the river
+  at(46, 12.6, (m, r) => { G.joglo(m, r, { size: [5, 4], wall: X.plank, door: X.green }); m.grp(); G.sign(m, 'KALA HUJAN', 2.5, 4.9, 1.75, 2.9, mat('hair', null, { o: .7 })); }, [-.1, -.1, 5.1, 4.05]); pekarangan(46, 12.6, 'KOPI', 'green', ['putih', 'kuning']);
+  at(44.3, 19, m => payung(m, 'green'), .8); at(52.8, 18.4, m => payung(m, 'green'), .8); at(50.4, 19.6, (m, r) => G.potted(m, r, 'cream'), .2); at(43.2, 17, m => G.lamp(m), .15);
   // --- water places
   at(38.2, 22.55, m => G.bridge(m, 5.4, !opt.bridge), 0); if (!opt.bridge) blocks.push([39.6, 22, 42.4, 24.6]);
   M.push(53.6, 44.9, .02); G.bridge(M, 4.2, false, 1.5); M.pop(); M.push(60, 42.2, -.42, .5); G.boat(M); M.pop();

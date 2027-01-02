@@ -2,25 +2,25 @@
 // + everyday line   ? a question to you   > your answer = their reply ~ what they say about it days later   @ greeting when you come back   * thanks for a favourite   - thanks for any gift
 const OBROLAN = `
 #eyang
-+Tadi Eyang menyapu daun. Baru selesai, pohonnya menjatuhkan satu lagi. Sengaja itu. | I swept the leaves just now. The moment I finished, the tree dropped one more. On purpose.
-+Resep Eyang tidak pernah pakai takaran. Takarannya ya lidah, sama perasaan sedikit. | My recipes have no measurements. You measure with your tongue, and a little feeling.
-+Sumur itu digali Akung tiga hari. Hari keempat dia bangga keliling kampung, basah kuyup. | Grandpa dug that well in three days. On the fourth he walked around the village, soaked and proud.
-+Kalau mengulek, pinggangnya santai. Yang kerja itu lengan, bukan marah. | When you grind spices, relax your waist. It is the arm that works, not anger.
-+Di seberang sungai sekarang ada kolam lele. Dulu cuma rumput dan satu kambing yang merasa punya. | There is a catfish pond across the river now. It used to be grass and one goat who thought he owned it.
-+Eyang simpan kancing di kaleng biskuit. Kalau kamu cari biskuit, maaf ya. | I keep buttons in a biscuit tin. If you were after biscuits, sorry.
-?Kamu kalau capek, lebih suka ditemani atau dibiarkan sendiri dulu? | When you are tired, do you like company or a bit of quiet?
->Ditemani, Eyang. = Kalau begitu pintu dapur Eyang jangan pernah kamu ketuk. Langsung masuk. ~ Eyang masak agak banyak hari ini. Katamu kalau capek suka ditemani. | Company, Eyang. = Then never knock on my kitchen door. Just walk in. ~ I cooked extra today. You said you like company when you are tired.
->Sendiri dulu sebentar. = Akung juga begitu. Eyang taruh tehnya di depan pintu, nanti diambil sendiri. ~ Tehnya Eyang taruh di depan pintu tadi. Tidak pakai mengetuk. | Quiet first. = Grandpa was the same. I would leave tea at the door for him. ~ I left tea at your door earlier. I did not knock.
-?Nak, masakan apa yang bikin kamu ingat rumah? | Child, what food reminds you of home?
->Sayur bening buatan Ibu. = Itu resep Eyang juga! Ibumu cuma menambah jagung, lalu mengaku-aku. ~ Eyang menelepon ibumu. Kami berdebat soal jagung di sayur bening. Eyang menang. | Mum’s clear vegetable soup. = That is my recipe! Your mum added corn and took the credit. ~ I phoned your mum. We argued about corn in the soup. I won.
->Mi instan tengah malam. = Hush! Eh, tapi pakai telur, kan? Kalau pakai telur Eyang maafkan. ~ Semalam Eyang coba mi tengah malam. Pakai telur. Jangan bilang siapa-siapa. | Instant noodles at midnight. = Hush! With an egg, though? With an egg I forgive you. ~ Last night I tried midnight noodles. With an egg. Tell no one.
-?Menurutmu, kebun itu lebih enak rapi atau ramai? | Do you think a garden is better tidy or lively?
->Rapi, barisnya lurus. = Seperti Akung. Dia pernah mengukur jarak cabai pakai penggaris sekolah ibumu. | Tidy, with straight rows. = Like Grandpa. He once spaced the chilies with your mum’s school ruler.
->Ramai, tumbuh di mana saja. = Seperti Eyang. Nanti dapurnya yang bingung, tapi bingung yang senang. | Lively, growing anywhere. = Like me. It confuses the kitchen, but happily.
-@Ada yang ketinggalan? Atau kangen? | Forgot something? Or missed me?
-@Sini, duduk dulu. Kerjaannya tidak akan lari. | Come, sit. The work will not run away.
-*Ya ampun, ingat saja kamu kesukaan Eyang. Sini, Eyang cium keningnya dulu. | Goodness, you remembered what I love. Come here, let me kiss your forehead.
--Buat Eyang? Kamu ini, uangnya ditabung juga, ya. | For me? You should be saving your money too, you know.
++Aku punya tiga stempel. Yang dua untuk mengganjal meja. | I own three stamps. Two of them are holding up a table.
++Tadi ada yang melapor kehilangan kambing. Kambingnya ikut mengantre di belakangnya. | Someone came to report a missing goat. The goat was queueing behind him.
++Jalan ke sawah bolong lagi. Katak-katak sudah menganggapnya kolam resmi. | There is a hole in the paddy road again. The frogs consider it an official pond.
++Kata orang, lurah itu tahu semua jawaban. Padahal aku cuma tahu siapa yang harus ditanya. | People think a lurah knows every answer. I only know whom to ask.
++Arsip desa paling tua itu resep sambal. Jadi dari dulu prioritas kita jelas. | The oldest document in the archive is a sambal recipe. Our priorities were always clear.
++Kalau aku memijit pelipis, itu bukan marah. Itu menghitung. | When I rub my temples I am not angry. I am adding up.
+?Kalau kamu jadi lurah sehari, yang pertama kamu kerjakan apa? | If you were lurah for a day, what would you do first?
+>Memperbaiki jalan. = Nah. Lubangnya tujuh belas. Aku hafal karena pernah masuk semuanya. ~ Satu lubang sudah ditambal. Sisa enam belas. Itu idemu. | Fix the road. = Right. There are seventeen holes. I know because I fell into each. ~ One hole is patched. Sixteen left. That was your idea.
+>Libur. = ...Ternyata itu boleh, ya? Kenapa aku baru dengar sekarang. ~ Kemarin aku libur setengah jam. Terima kasih sarannya. | Take the day off. = ...That is allowed? Why am I only hearing this now. ~ I took half an hour off yesterday. Thank you for the advice.
+?Menurutmu, warga yang mau jual tanah itu salah? | Do you think people who want to sell their land are wrong?
+>Tidak, mereka capek. = Itu yang sering orang lupa. Terima kasih sudah bilang capek, bukan serakah. ~ Kuteruskan kalimatmu ke rapat: mereka capek, bukan serakah. Ruangannya jadi hening. | No, they are tired. = People forget that. Thank you for saying tired, not greedy. ~ I passed on your words at the meeting. Tired, not greedy. The room went quiet.
+>Sayang kalau dijual. = Sayang, iya. Tapi sayang tidak bisa dipakai bayar sekolah. Itu yang sedang kupikirkan. | It would be a pity. = It would. But pity does not pay school fees. That is what I keep turning over.
+?Lebih enak rapat pagi atau malam? | Are meetings better in the morning or at night?
+>Pagi. = Betul. Orang lapar lebih cepat sepakat. | Morning. = True. Hungry people agree faster.
+>Tidak rapat. = Kamu baru saja dapat suara terbanyak. | No meeting. = You just won by a landslide.
+@Nah, akhirnya ada yang datang bukan untuk tanda tangan. | At last, a visitor who does not need a signature.
+@Duduk. Kursi yang itu tidak goyang. Sepertinya. | Sit. That chair does not wobble. I think.
+*Wah. Yang begini tidak perlu tanda terima. Terima kasih, Nak. | Oh. This needs no receipt. Thank you, child.
+-Untuk balai desa atau untukku? ...Untukku? Sebentar, aku terharu. | For the hall or for me? ...For me? Give me a second.
 #karto
 +Bapak pernah tidur di sawah, bangun-bangun kerbau sudah pindah petak sendiri. Rajin dia. | I once slept in the paddy and woke to find the buffalo had moved plots by itself. Hard worker.
 +Cangkul itu kalau sering dipakai makin enteng. Bukan cangkulnya yang berubah, tanganmu. | The more you use a hoe the lighter it gets. The hoe does not change, your hands do.
@@ -36,7 +36,7 @@ const OBROLAN = `
 >Ke kebun, menikmati hujan. = Petani tulen. Bajunya ya sudah, biar dicuci dua kali. | To the garden, to enjoy it. = A true farmer. The clothes just get washed twice.
 ?Bapak mau beli topi baru. Yang lebar atau yang gaya? | I need a new hat. Wide, or stylish?
 >Yang lebar. = Betul. Matahari tidak peduli gaya. ~ Topi lebarnya sudah Bapak pesan. Sekarang ayam ikut berteduh. | Wide. = Right. The sun does not care for style. ~ I ordered the wide hat. Now the hens shelter under it.
->Yang gaya! = Waduh. Nanti Bu Ratna komentar seminggu. Tapi boleh juga. ~ Bu Ratna komentar soal topi gaya itu. Baru hari kedua. | Stylish! = Oh dear. Bu Ratna will comment for a week. Still, why not. ~ Bu Ratna commented on the stylish hat. This is only day two.
+>Yang gaya! = Waduh. Nanti Bu Lastri komentar seminggu. Tapi boleh juga. ~ Bu Lastri komentar soal topi gaya itu. Baru hari kedua. | Stylish! = Oh dear. Bu Lastri will comment for a week. Still, why not. ~ Bu Lastri commented on the stylish hat. This is only day two.
 @Balik lagi? Tanahnya masih di situ, kok. | Back again? The soil is still there.
 @Hm. Ngopi dulu. | Hm. Coffee first.
 *Wah. Ini Bapak simpan... tidak, ini Bapak makan sekarang juga. | Well. I will save thi... no, I will have it right now.
@@ -53,7 +53,7 @@ const OBROLAN = `
 >Kurang, Bu. = Kurang?! Karto! Dengar ini! Besok Ibu tambah sepuluh cabai. ~ Cabainya sudah Ibu tambah sepuluh. Kamu yang mulai, ya. | Not enough. = Not enough?! Karto, listen to this! Ten more chilies tomorrow. ~ I added ten chilies. You started this.
 ?Kalau ada rahasia orang, kamu tipe simpan atau cerita? | If you hear a secret, do you keep it or tell it?
 >Kusimpan. = Hebat. Ibu juga simpan. Biasanya sampai sore. ~ Ibu punya rahasia baru, tapi kamu tipe menyimpan. Buat apa Ibu cerita, coba. | I keep it. = Impressive. Me too. Usually until the afternoon. ~ I have a new secret, but you only keep them. What use is that?
->Cerita ke Bu Ratna. = Itu sama dengan disiarkan, Nak. Tapi Ibu terharu. ~ Mana cerita barunya? Warung sepi kabar hari ini. | I tell you. = That is the same as broadcasting it. But I am touched. ~ Where is my new story? It is a slow news day.
+>Cerita ke Bu Lastri. = Itu sama dengan disiarkan, Nak. Tapi Ibu terharu. ~ Mana cerita barunya? Warung sepi kabar hari ini. | I tell you. = That is the same as broadcasting it. But I am touched. ~ Where is my new story? It is a slow news day.
 ?Ibu mau kasih nama kucing warung. Cabai atau Kerupuk? | I want to name the warung cat. Chili or Cracker?
 >Cabai. = Cocok. Kecil, tapi bikin orang teriak. ~ Si Cabai tidur di atas buku utang. Pak Karto senang sekali. | Chili. = Fitting. Small, but makes people scream. ~ Chili sleeps on the debt book. Pak Karto is delighted.
 >Kerupuk. = Lucu! Asal jangan digoreng orang. ~ Si Kerupuk dipanggil datang. Dipanggil makan, datangnya dua kali. | Cracker. = Cute! As long as nobody fries it. ~ Cracker comes when called. Called for food, comes twice.
@@ -82,25 +82,25 @@ const OBROLAN = `
 *Ini... pas banget. Seperti nada yang kucari dari tadi. | This is... exactly right. Like the note I have been looking for.
 -Makasih. Nanti kubalas pakai lagu, ya. Durasinya tergantung perasaan. | Thanks. I will repay you with a song. Length depends on the mood.
 #laras
-+Kemarin aku mewarnai kain, yang berubah biru malah kucing. Dia marah, tapi cantik. | I dyed cloth yesterday and the cat turned blue. Angry, but pretty.
-+Motif itu seperti orang. Dilihat dari dekat berantakan, dari jauh baru kelihatan maksudnya. | Patterns are like people. Messy up close, and clear from a distance.
++Ada turis minta kopi yang tidak pahit. Kuberi air putih. Dia bilang enak. | A tourist asked for coffee that is not bitter. I gave him water. He said it was lovely.
++Sketsa paling susah itu kucing. Pegal sedikit, modelnya pergi. | Cats are the hardest to sketch. One stretch and the model walks off.
++Aku pernah bikin logo bank. Sekarang aku bikin logo di busa kopi. Yang ini lebih sering bikin orang senyum. | I once designed a bank logo. Now I draw on coffee foam. This gets more smiles.
++Lonceng bambu itu buatan Kang Taufik. Nadanya salah satu. Jangan diperbaiki, ya. | Taufik made that bamboo chime. One note is wrong. Nobody is to fix it.
 +Kolam di seberang jalan ini memantulkan bulan. Lelenya tidak terkesan. | The pond nearby reflects the moon. The catfish are not impressed.
-+Aku mengumpulkan warna yang tidak ada namanya. Hari ini dapat dua. | I collect colours that have no names. I found two today.
-+Kalau lilinnya menetes di tempat salah, kujadikan burung. Kainku banyak burungnya. | When wax drips in the wrong place I turn it into a bird. My cloth has many birds.
-+Tangan yang sabar bikin garis lurus. Tangan yang jujur bikin garis hidup. | A patient hand draws a straight line. An honest one draws a living line.
-?Warna apa yang paling mirip kamu hari ini? | Which colour is most like you today?
->Kuning, hangat. = Kuning kunyit. Awet, dan susah dicuci. Itu pujian. ~ Aku memakai kuning kunyit hari ini. Katamu itu warnamu waktu itu. | Yellow, warm. = Turmeric yellow. It lasts and never washes out. That is praise. ~ I am using turmeric yellow today. You said it was your colour that day.
->Biru, tenang. = Biru tarum. Butuh tiga hari untuk jadi. Kamu juga jangan buru-buru. ~ Birunya sudah tiga hari. Jadi. Bagaimana denganmu? | Blue, calm. = Indigo blue. It takes three days. You should not rush either. ~ The blue has had its three days. It is ready. How about you?
-?Kalau punya selembar kain kosong, kamu gambar apa dulu? | If you had a blank cloth, what would you draw first?
->Rumah. = Orang yang jauh biasanya menggambar rumah. Orang yang sudah pulang juga. | A home. = People far away draw homes. So do people who have come back.
->Kubiarkan kosong dulu. = Berani. Kain kosong itu paling jujur, dan paling menakutkan. ~ Aku membiarkan satu kain kosong minggu ini. Idenya dari kamu. | I would leave it blank. = Brave. Blank cloth is honest, and frightening. ~ I left one cloth blank this week. That was your idea.
-?Kamu percaya benda bisa menyimpan ingatan? | Do you believe things can hold memories?
->Percaya. = Kain ibuku masih bau hujan tahun itu. Orang bilang aku mengada-ada. Kamu tidak. ~ Aku buka lagi kain ibuku. Bau hujannya masih. Aku ingat kamu percaya. | Yes. = My mother’s cloth still smells of that year’s rain. People say I imagine it. You do not. ~ I unfolded my mother’s cloth again. Still the smell of rain. I remembered that you believe.
->Orangnya yang menyimpan. = Hm. Berarti kita semua lemari berjalan. Aku suka itu. | People hold them. = Hm. So we are all walking cupboards. I like that.
-@Kamu datang waktu warnanya pas. | You came just when the colour was right.
-@Pelan-pelan, lantainya masih basah warna. | Careful, the floor is still wet with dye.
-*Aku simpan ini sebentar di dekat jendela. Biar cahayanya kenalan dulu. | I will keep this by the window a while. Let the light get to know it.
--Terima kasih. Bentuknya bagus juga untuk motif. | Thank you. The shape would make a nice pattern.
++Jaka sepupuku. Kalau dia main suling di kedai, pelanggan pulang lebih lama. Kusogok pisang goreng. | Jaka is my cousin. When he plays the flute here people stay longer. I bribe him with fried bananas.
+?Kalau kamu jadi minuman, kamu apa? | If you were a drink, which one?
+>Kopi tubruk. = Ampasnya banyak, tapi jujur. Cocok. ~ Hari ini kopi tubruk habis duluan. Kamu laku, rupanya. | Coffee with grounds. = Lots of sediment, but honest. Fits. ~ The ground coffee sold out first today. You are popular.
+>Air hujan. = ...Curang. Itu jawaban yang mau kupakai. ~ Semalam hujan. Aku jadi ingat jawabanmu, menyebalkan. | Rainwater. = ...Unfair. That was my answer. ~ It rained last night and I thought of your answer. Annoying.
+?Lebih takut menyesal karena pergi, atau karena tinggal? | Which scares you more, regretting that you left or that you stayed?
+>Karena pergi. = Hm. Kopimu kutambah. Bukan kasihan, cuma penuh saja gelasnya. | That I left. = Hm. I will top up your cup. Not out of pity. It just looked empty.
+>Karena tinggal. = Kita sebangku kalau begitu. ~ Aku memikirkan yang kamu bilang soal tinggal. Belum ketemu jawabannya. Enak ada temannya. | That I stayed. = Then we share a bench. ~ I have been thinking about what you said on staying. No answer yet. It helps to have company.
+?Poster lebih bagus penuh atau banyak kosongnya? | Should a poster be full or mostly empty?
+>Banyak kosong. = Klienku dulu tidak pernah setuju. Katanya, sayang kertasnya. | Mostly empty. = My old clients never agreed. Such a waste of paper, they said.
+>Penuh, ramai. = Kamu pasti cocok dengan Bu Lastri. Dia minta semua menu ditulis besar. | Full and busy. = You would get along with Bu Lastri. She wants every dish in capitals.
+@Ketinggalan sesuatu? Atau kopinya kurang? | Forgot something? Or not enough coffee?
+@Duduk. Aku baru mau istirahat, kebetulan. | Sit. I was about to take a break, as it happens.
+*...Kamu ingat. Aku cuma bilang sekali, lho. | ...You remembered. I only mentioned it once.
+-Untukku? Makasih. Kutaruh di dekat kasir, biar kelihatan tiap hari. | For me? Thanks. I will keep it by the till, so I see it every day.
 #dimas
 +Kak, aku bisa tahan napas selama nonton iklan. | I can hold my breath for one whole advert.
 +Lele itu punya kumis tapi nggak punya jenggot. Aneh, kan? | Catfish have whiskers but no beard. Weird, right?
@@ -133,7 +133,7 @@ const OBROLAN = `
 >Kurang. = Terima kasih sudah jujur. Resepnya: malam ini lampu mati sebelum sepuluh. ~ Lampumu mati jam berapa semalam? Resepku masih berlaku, lho. | Not enough. = Thank you for being honest. Prescription: lights off before ten. ~ What time did your light go off? My prescription still stands.
 ?Kalau aku libur sehari, enaknya ngapain, ya? Aku lupa caranya. | If I had a day off, what should I do? I forgot how it works.
 >Tidur sampai siang. = Ide radikal. Aku tulis di kalender pakai pensil dulu. ~ Aku coba tidur sampai siang. Bangun jam enam. Badanku tidak percaya libur. | Sleep until noon. = Radical. I will write it on the calendar, in pencil. ~ I tried to sleep in. Woke at six. My body does not believe in holidays.
->Jalan ke pantai. = Tanpa kotak P3K? ...Baik. Kotaknya yang kecil saja. ~ Aku jadi ke pantai. Kotak P3K kecilnya terpakai, Bang Umar menginjak kerang. | A walk on the beach. = Without a first aid kit? ...Fine. The small one. ~ I did go to the beach. Used the small kit, Bang Umar stepped on a shell.
+>Jalan ke pantai. = Tanpa kotak P3K? ...Baik. Kotaknya yang kecil saja. ~ Aku jadi ke pantai. Kotak P3K kecilnya terpakai, Mas Rama menginjak kerang. | A walk on the beach. = Without a first aid kit? ...Fine. The small one. ~ I did go to the beach. Used the small kit, Mas Rama stepped on a shell.
 ?Menurutmu orang lebih butuh obat atau didengar? | Do people need medicine more, or being heard?
 >Didengar. = Makanya kursi di ruang periksa ada dua. Satu lagi memang untuk itu. | Being heard. = That is why there are two chairs in my room.
 >Dua-duanya. = Jawaban aman. Tapi benar. Aku kasih nilai sembilan. | Both. = A safe answer. But right. Nine out of ten.
@@ -195,7 +195,7 @@ const OBROLAN = `
 >Malu. = Malu yang baik. Simpan saja yang seperti itu. | Embarrassed. = The good kind. Keep that one.
 >Senang sedikit. = Manusiawi. Yang penting besok tetap menolong walau tidak ada yang lihat. ~ Ada yang menyapu halaman pagi-pagi tanpa bilang. Saya tidak tanya siapa. Saya cuma tersenyum ke kamu. | A bit pleased. = Human. Just keep helping when nobody sees. ~ Somebody swept the yard early and said nothing. I will not ask who. I am only smiling at you.
 ?Anak-anak mau pentas. Lebih baik puisi atau lawak? | The children want to perform. Poetry or comedy?
->Puisi. = Baik. Dimas menulis puisi tentang tahu isi. Tujuh bait. ~ Puisi tahu isinya sudah sembilan bait. Penontonnya lapar semua. | Poetry. = Good. Dimas wrote a poem about stuffed tofu. Seven verses. ~ The tofu poem has nine verses now. The audience gets hungry.
+>Puisi. = Baik. Bintang menulis puisi tentang tahu isi. Tujuh bait. ~ Puisi tahu isinya sudah sembilan bait. Penontonnya lapar semua. | Poetry. = Good. Bintang wrote a poem about stuffed tofu. Seven verses. ~ The tofu poem has nine verses now. The audience gets hungry.
 >Lawak! = Saya setuju. Saya juga ikut, jadi pohon. ~ Latihan lawaknya lancar. Saya jadi pohon yang salah dialog. | Comedy! = Agreed. I will be in it, as a tree. ~ Rehearsals go well. I am a tree that forgets its lines.
 @Assalamu’alaikum lagi. Dua kali salam, dua kali pahala. | Assalamu’alaikum again. Two greetings, twice the reward.
 @Silakan, silakan. Pintunya memang tidak dikunci. | Please come in. The door is never locked.
@@ -253,7 +253,7 @@ const OBROLAN = `
 >Kapan makan? = Ha! Itu bukan bayangan, itu perut. ~ Mbah masak lebih. Untuk bayanganmu yang lapar itu. | When do we eat? = Ha! That is not a shadow, that is a stomach. ~ I cooked extra. For that hungry shadow of yours.
 ?Lebih berat mana: rahasia, atau batu candi? | Which is heavier: a secret or a temple stone?
 >Rahasia. = Batu bisa digotong berdua. Rahasia juga, sebenarnya. ~ Kalau rahasianya sudah berat, ingat, bisa digotong berdua. | A secret. = Two people can carry a stone. A secret too, in fact. ~ If the secret grows heavy, remember that two can carry it.
->Batu. Punggungku saksi. = Hahaha! Jujur seperti Akungmu. | The stone. Ask my back. = Hahaha! Honest, like your grandpa.
+>Batu. Punggungku saksi. = Hahaha! Jujur seperti Mbahmu. | The stone. Ask my back. = Hahaha! Honest, like your grandpa.
 ?Tokoh wayang mana yang ingin kamu jadi, satu hari saja? | Which wayang figure would you be, for one day?
 >Semar. = Yang lucu, yang bijak, yang dimintai tolong terus. Siap-siap capek. ~ Semar kita sudah datang. Mbah ada masalah lutut, tolong nasihatnya. | Semar. = Funny, wise, and always asked for help. Prepare to be tired. ~ Here is our Semar. My knee needs your advice.
 >Gatotkaca. = Terbang boleh. Pulangnya jangan lewat atap Mbah. | Gatotkaca. = Fly if you like. Just not through my roof.
@@ -294,9 +294,9 @@ const OBROLAN = `
 ?Kalau kamu naik panggung, kamu di depan layar atau di belakang? | On stage, would you be in front of the screen or behind it?
 >Di depan. = Lampunya panas, tepuk tangannya dingin. Siap? | In front. = The lights are hot, the applause is cool. Ready?
 >Di belakang. = Di situ tempat orang-orang yang menggerakkan segalanya. ~ Kursi di belakang kelir itu kusisakan. Yang agak goyang. Kamu pasti suka. | Behind. = That is where everything gets moved. ~ I kept the seat behind the screen for you. The wobbly one. You will like it.
-?Akungmu punya satu lelucon yang tidak pernah selesai. Mau dengar? | Your grandpa had one joke he never finished. Want to hear it?
+?Mbahmu punya satu lelucon yang tidak pernah selesai. Mau dengar? | Your grandpa had one joke he never finished. Want to hear it?
 >Mau! = Jadi ada kerbau masuk gedung ini... lalu dia tertawa sendiri sampai lakon mulai. Begitu terus. ~ Saya ingat sambungannya! Kerbaunya minta duduk di baris ketiga. ...Ya, itu saja. | Yes! = So a buffalo walks into this theatre... then he laughed until the show began. Every time. ~ I remembered the rest! The buffalo asks for a seat in row three. ...That is all.
->Nanti saja, biar penasaran. = Persis Akungmu. Dia juga bilang nanti. ~ Leluconnya masih kusimpan. Bilang saja kalau sudah siap. | Later, let me wonder. = Just like him. He also said later. ~ I still have the joke. Tell me when you are ready.
+>Nanti saja, biar penasaran. = Persis Mbahmu. Dia juga bilang nanti. ~ Leluconnya masih kusimpan. Bilang saja kalau sudah siap. | Later, let me wonder. = Just like him. He also said later. ~ I still have the joke. Tell me when you are ready.
 @Tamu kehormatan. Lantainya baru dipel, jalan dramatis saja. | Guest of honour. The floor is wet, so walk dramatically.
 @Ah, penonton terbaikku. | Ah, my best audience.
 *Kalau ini adegan, lampunya harus diredupkan sekarang. Terima kasih. | If this were a scene, the lights should dim now. Thank you.
@@ -322,40 +322,40 @@ const OBROLAN = `
 *...Oke, kali ini aku kehabisan sindiran. Terima kasih. Sungguh. | ...All right, I have no witty reply. Thank you. Truly.
 -Hadiah tanpa catatan kaki. Berani juga. Makasih. | A gift with no footnotes. Bold. Thanks.
 #euis
-+Aku bisa memetik sambil tidur. Pernah. Yang kepetik topi Abah. | I can pick tea in my sleep. I did once. I picked Abah’s hat.
-+Keranjang penuh itu beratnya sama dengan satu anak kecil yang ngambek. | A full basket weighs as much as one sulking child.
++Tanah ini bau kacang. Itu bagus. Kalau bau telur, kita punya masalah. | This soil smells of nuts. That is good. If it smells of eggs we have a problem.
++Aku sudah dua kali jatuh ke selokan yang sama. Datanya konsisten. | I fell into the same ditch twice. Consistent data.
 +Dari atas sini kota kelihatan kayak mainan yang lupa dibereskan. | From here the city looks like toys nobody tidied.
-+Kalau kabut turun, aku teriak. Yang jawab gema. Dia setuju terus, bosan. | When the mist falls I shout. The echo answers. It always agrees. Boring.
-+Air panas di atas itu bagus buat kaki. Buat pikiran juga, kalau kepalanya ikut masuk. | The hot spring is good for feet. For thoughts too, if you dunk your head.
-+Tangan yang wangi teh itu bukan parfum. Itu gaji. | Hands that smell of tea are not perfume. That is my wage.
-?Kalau ada orang menyepelekan kerjaanmu, kamu apain? | What do you do when someone belittles your work?
->Kubuktikan. = Nah! Tos! Sekali lagi, yang keras! ~ Tengkulak itu datang lagi. Aku pakai jurusmu: kubuktikan. Dia naikkan harga! | I prove them wrong. = Yes! High five! Again, harder! ~ That trader came again. I used your way and proved it. He raised the price!
->Kubiarkan. = Lebih kuat dari aku. Aku pasti sudah lempar keranjang. ~ Tadi ada yang menyepelekan. Aku coba membiarkan. Tahan... tahan... keranjangnya selamat. | I let it go. = Stronger than me. I would have thrown the basket. ~ Somebody belittled me today. I tried letting it go. Hold... hold... the basket survived.
-?Kamu bisa nyanyi? Sini, temani aku di kebun. | Can you sing? Come keep me company in the fields.
->Bisa, tapi fals. = Sempurna. Tehnya jadi tidak mengantuk. ~ Teh yang kemarin kena nyanyianmu tumbuh miring. Kusimpan, lucu. | Yes, but off key. = Perfect. It keeps the tea awake. ~ The tea that heard you sing grew crooked. I kept it, it is funny.
->Aku tepuk tangan saja. = Penyanyi butuh itu juga. Diterima. | I will just clap. = Singers need that. Hired.
-?Abah bilang aku keras kepala. Menurutmu? | Abah says I am stubborn. What do you think?
->Iya, dan itu bagus. = Hah. Coba bilang itu di depan Abah. ~ Kubilang ke Abah kata kamu keras kepala itu bagus. Dia bilang kamu juga, berarti. | Yes, and that is good. = Ha. Say that in front of Abah. ~ I told Abah you said stubborn is good. He said that makes you stubborn too.
->Nggak kok. = Bohong. Tapi kamu bohongnya sambil senyum, jadi kumaafkan. | Not at all. = Liar. But you smiled, so I forgive you.
-@Naik lagi ke sini? Betismu pasti jadi besi. | Climbed up again? Your calves must be iron.
-@Pas. Tehnya baru matang, orangnya juga. | Good timing. The tea is ready, and so am I.
-*Ih! Dari mana kamu tahu? Abah yang bocorin, ya? Makasih! | Hey! How did you know? Did Abah tell? Thank you!
--Dibawa sejauh ini buat aku? Ya ampun. Sini, duduk. | You carried this all the way for me? Goodness. Sit down.
++Abah Dadang bilang kabut itu napas bukit. Secara ilmiah salah. Tetap kucatat. | Abah Dadang calls mist the breath of the hill. Scientifically wrong. I wrote it down anyway.
++Mata air di bawah Randu itu umurnya lebih tua dari desa ini. Kita yang numpang. | The spring under the Randu is older than this village. We are the lodgers.
++Foto favoritku semuanya miring. Aku memotret sambil kepeleset. | My favourite photos are all tilted. I take them while slipping.
+?Kalau ada satu hal yang bisa kamu ukur, kamu mau ukur apa? | If you could measure one thing, what would it be?
+>Rindu. = Satuannya apa? Serius, aku butuh satuannya. ~ Aku mencoba mengukur rindu. Satuannya cangkir kopi. Kemarin empat. | Longing. = In what unit? Seriously, I need a unit. ~ I tried to measure longing. The unit is cups of coffee. Yesterday was four.
+>Hujan besok. = Nah, itu ada alatnya. Praktis. Aku suka. | Tomorrow’s rain. = There is a tool for that. Practical. I like it.
+?Kamu lebih suka orang yang jujur atau orang yang sopan? | Do you prefer honest people or polite ones?
+>Jujur. = Bagus. Ada daun di gigimu. Dari tadi. ~ Hari ini gigimu bersih. Kupikir kamu perlu tahu. | Honest. = Good. There is a leaf in your teeth. The whole time. ~ Your teeth are clean today. I thought you should know.
+>Sopan. = Kalau begitu: mohon maaf, izin menyampaikan, ada daun di gigimu. | Polite. = Then: pardon me, may I kindly mention the leaf in your teeth.
+?Pernah menyimpan barang yang tidak berguna? | Do you keep anything useless?
+>Pernah, batu. = Batu tidak pernah tidak berguna. Duduk. Ceritakan batunya. | Yes, a stone. = No stone is useless. Sit. Tell me about the stone.
+>Tidak, kubuang semua. = Aku juga begitu dulu. Lalu aku ke sini, dan kantongku penuh. ~ Kantongku sekarang isinya tiga biji kopi, satu kancing, satu foto. Salah desa ini. | No, I throw it all out. = So did I. Then I came here and my pockets filled up. ~ My pockets now hold three beans, a button and a photo. I blame this village.
+@Cepat balik. Ada yang rusak? | Back so soon. Is something broken?
+@Pas. Aku butuh satu tangan lagi. | Good. I need another hand.
+*Kok kamu tahu? Aku tidak pernah bilang ke siapa pun. ...Terima kasih. Serius. | How did you know? I never told anyone. ...Thank you. Seriously.
+-Buat aku? Kucatat tanggalnya. Terima kasih. | For me? I will write down the date. Thank you.
 #dadang
 +Abah menanam pohon itu bukan buat Abah. Yang berteduh nanti juga lupa siapa yang tanam. Tidak apa-apa. | I did not plant that tree for me. Those who rest in its shade will forget who did. That is fine.
 +Lutut Abah lebih tahu cuaca dari radio. | My knee knows the weather better than the radio.
 +Teh yang diseduh buru-buru rasanya juga buru-buru. | Tea brewed in a hurry tastes hurried.
-+Euis kecil dulu takut kabut. Sekarang kabutnya yang takut Euis. | Little Euis feared the mist. Now the mist fears Euis.
-+Gula aren di Hutan Rempah itu jodohnya teh Abah. Coba saja. | The palm sugar from the Spice Forest is a match for my tea. Try it.
++Sekar kecil dulu takut kabut. Sekarang kabutnya yang takut Sekar. | Little Sekar feared the mist. Now the mist fears Sekar.
++Gula aren di Kedung Bening itu jodohnya teh Abah. Coba saja. | The palm sugar from the Kedung Bening is a match for my tea. Try it.
 +Abah sudah tua, tapi gunung ini masih memanggil Abah anak kecil. | I am old, but this mountain still calls me a child.
 ?Nak, kamu mendaki karena ingin sampai, atau ingin jalan? | Child, do you climb to arrive, or to walk?
 >Ingin sampai. = Di atas nanti anginnya sebentar. Nikmati juga keringatnya. | To arrive. = The wind at the top is brief. Enjoy the sweat too.
 >Ingin jalan. = Kalau begitu kamu sudah sampai dari tadi. ~ Abah jalan pagi tadi tanpa tujuan, meniru kamu. Ketemu teman lama. | To walk. = Then you arrived long ago. ~ I walked with no aim this morning, copying you. I met an old friend.
 ?Kalau rumah lama harus dibongkar, apa yang kamu selamatkan dulu? | If an old house must come down, what do you save first?
->Foto-fotonya. = Betul. Tembok bisa dibangun, muka orang tidak. ~ Abah buka lagi kotak foto. Ada Akungmu, masih kurus. Nanti Abah tunjukkan. | The photos. = Right. Walls can be rebuilt, faces cannot. ~ I opened the photo box. Your grandpa is there, so thin. I will show you.
+>Foto-fotonya. = Betul. Tembok bisa dibangun, muka orang tidak. ~ Abah buka lagi kotak foto. Ada Mbahmu, masih kurus. Nanti Abah tunjukkan. | The photos. = Right. Walls can be rebuilt, faces cannot. ~ I opened the photo box. Your grandpa is there, so thin. I will show you.
 >Pintunya. = Hm. Supaya orang yang biasa mengetuk masih kenal. Bagus itu. | The door. = Hm. So those who used to knock still know it. That is good.
 ?Abah mau tidur siang, tapi takut dibilang malas. Bagaimana? | I want a nap but fear being called lazy. Advice?
->Tidur saja, Bah. = Kalau Euis tanya, ini anjuran kamu, ya. ~ Tidur siangnya enak. Euis menitip marah untukmu, tapi cuma sedikit. | Just nap. = If Euis asks, you recommended it. ~ The nap was lovely. Euis sends you some anger, just a little.
+>Tidur saja, Bah. = Kalau Sekar tanya, ini anjuran kamu, ya. ~ Tidur siangnya enak. Sekar menitip marah untukmu, tapi cuma sedikit. | Just nap. = If Sekar asks, you recommended it. ~ The nap was lovely. Sekar sends you some anger, just a little.
 >Bilang lagi memeriksa mata. = Dari dalam! Ha! Abah pakai itu. ~ Abah memeriksa mata dari dalam dua jam tadi. Hasilnya sehat. | Say you are checking your eyes. = From inside! Ha! I will use that. ~ I checked my eyes from the inside for two hours. They are healthy.
 @Sini, dekat tungku. Kabutnya belum selesai. | Come near the stove. The mist is not done yet.
 @Abah tuangkan lagi. Gelasmu belum Abah cuci. | Let me pour again. I have not washed your cup.
@@ -364,13 +364,13 @@ const OBROLAN = `
 #rangga
 +Pelangganku minta model rambut “terserah”. Itu model paling menakutkan. | A customer asked for “whatever” as a hairstyle. The scariest style of all.
 +Aku menyapu rambut sehari tiga kali. Kalau dikumpulkan, jadi satu kambing. | I sweep hair three times a day. Collected, it would make one goat.
-+Dimas mencukur sikat gigi. Kubilang rapikan, bukan habiskan. | Dimas gave a toothbrush a haircut. I said trim, not shave.
++Bintang mencukur sikat gigi. Kubilang rapikan, bukan habiskan. | Bintang gave a toothbrush a haircut. I said trim, not shave.
 +Kaca cukurku retak sedikit. Sekarang semua orang kelihatan agak misterius. | My mirror cracked a little. Now everyone looks mysterious.
 +Aku main catur lawan Pak Karto. Dia tidur di langkah ketujuh. Aku tetap kalah. | I played Pak Karto at chess. He fell asleep on move seven. I still lost.
 +Lapangan bulu tangkis itu bagus. Rambutku yang belum siap. | The badminton court is great. My hair is not ready for it.
 ?Jujur, aku lebih cocok jadi tukang cukur atau bintang film? | Honestly, am I better as a barber or a film star?
->Tukang cukur. = Aman. Bintang film bangun pagi juga, katanya. ~ Tukang cukur favoritmu melapor. Belum ada tawaran film. Aku baik-baik saja. | Barber. = Safe. Film stars get up early too, I hear. ~ Your favourite barber reporting. No film offers yet. I am fine.
->Bintang film. = Peran apa? Yang mati duluan, ya? Yang mati duluan pasti ganteng. ~ Aku latihan adegan mati di kursi cukur. Pelanggan kabur dua. | Film star. = Which role? The one who dies first? That one is always handsome. ~ I rehearsed a death scene in the chair. Two customers fled.
+>Tukang cukur. = Aman. Kejora film bangun pagi juga, katanya. ~ Tukang cukur favoritmu melapor. Belum ada tawaran film. Aku baik-baik saja. | Barber. = Safe. Film stars get up early too, I hear. ~ Your favourite barber reporting. No film offers yet. I am fine.
+>Kejora film. = Peran apa? Yang mati duluan, ya? Yang mati duluan pasti ganteng. ~ Aku latihan adegan mati di kursi cukur. Pelanggan kabur dua. | Film star. = Which role? The one who dies first? That one is always handsome. ~ I rehearsed a death scene in the chair. Two customers fled.
 ?Pernah nyesal potong rambut nggak? | Ever regretted a haircut?
 >Pernah, parah. = Peluk virtual. Siapa pelakunya? Bukan aku, kan? BUKAN AKU, KAN? ~ Aku masih kepikiran soal rambut yang kamu sesali. Bukan aku kan, ya. | Yes, badly. = Sympathy. Who did it? Not me, right? NOT ME, RIGHT? ~ I still think about that haircut you regretted. It was not me, right.
 >Belum pernah. = Orang suci. Atau pakai topi. | Never. = A saint. Or a hat wearer.
@@ -380,7 +380,7 @@ const OBROLAN = `
 @Balik lagi! Rambutnya atau orangnya yang kangen? | Back! Was it the hair or you that missed me?
 @Silakan duduk. Atau berdiri dengan gaya. | Please sit. Or stand with style.
 *Tunggu, aku butuh semenit untuk tidak kelihatan terharu. ...Gagal. | Wait, I need a minute to not look touched. ...Failed.
--Buat aku? Dimas, lihat! Aku dihargai! Dimas? Ah, dia tidak peduli. | For me? Dimas, look! I am appreciated! Dimas? Ah, he does not care.
+-Buat aku? Bintang, lihat! Aku dihargai! Bintang? Ah, dia tidak peduli. | For me? Bintang, look! I am appreciated! Bintang? Ah, he does not care.
 #damar
 +Ragi itu makhluk hidup. Aku mengucapkan selamat pagi. Jangan bilang orang. | Yeast is alive. I say good morning to it. Tell no one.
 +Ada yang minta kue tanpa gula, tanpa tepung, tanpa telur. Kuberi piring. | Someone wanted cake with no sugar, flour or eggs. I gave them a plate.
