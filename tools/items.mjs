@@ -3,6 +3,7 @@ import { Mesh, mat, render, rng, hash } from './render.mjs';
 import { IKON14, DAPUR, MASAKAN14 } from './tempat14.mjs';
 import * as G from './models.mjs';
 import { CROPS17, IKON17, PROPS17 } from './isi17.mjs';
+import { CROPS18, IKON18, PROPS18 } from './isi18.mjs';
 import { angkot } from './jalan.mjs';
 import { botol } from './benda.mjs';
 import { rumahkaca, PL } from './kebun.mjs';
@@ -166,4 +167,5 @@ export const PROPS = {
 };
 Object.assign(PROPS, DAPUR);
 Object.assign(PROPS, PROPS17); Object.assign(CROPS, CROPS17(bushy, vine)); Object.assign(ICONS, IKON17(dish, bowl, pouch));
+Object.assign(PROPS, PROPS18); Object.assign(CROPS, CROPS18()); Object.assign(ICONS, IKON18(dish, bowl, pouch, glass, M => ANIMALS.domba(M, 0)));
 export const prop = k => { const [f, w, h, cy] = PROPS[k], M = new Mesh(); f(M); return render(M, { w, h, ox: w / 2, oy: cy, sres: 40, frame: false }); };

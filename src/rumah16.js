@@ -9,11 +9,11 @@ function gubukThings() { const L = [{ x: 2, y: 2.3, a: [2.95, 2], l: 'sleep', b:
 const PETI = () => gubuk() ? [5.9, 6.2] : [8.2, 5.6];
 
 // ---------- clearing the yard ----------
-const PUING = [['tunggul', 8.6, 18.4], ['batuan', 12, 19.2], ['semak', 9.6, 19.8], ['tunggul', 26.2, 17.4], ['semak', 23.6, 18.4], ['batuan', 26.8, 19], ['semak', 29.8, 19], ['batuan', 20, 23.2], ['tunggul', 14.6, 26.2], ['batuan', 13.4, 28], ['tunggul', 28.6, 22.6], ['semak', 30.6, 22.4], ['semak', 26.6, 23.2], ['tunggul', 9, 28.2], ['semak', 14, 30.4]];
+const PUING = [['tunggul', 8.6, 18.4], ['batuan', 12, 19.2], ['semak', 9.6, 19.8], ['tunggul', 26.2, 17.4], ['semak', 23.6, 18.4], ['batuan', 26.8, 19], ['semak', 29.8, 19], ['batuan', 17.4, 29.4], ['tunggul', 14.6, 26.2], ['batuan', 13.4, 28], ['tunggul', 28.6, 22.6], ['semak', 30.6, 22.4], ['semak', 26.6, 23.2], ['tunggul', 9, 28.2], ['semak', 14, 30.4]];
 const puingAda = () => S?.puing ? PUING.map((p, i) => [...p, i]).filter(p => !S.puing[p[3]]) : [];
 const puingThings = a => { for (const [k, x, y, i] of puingAda()) thingAt(a, x, y, [x, y + 1], 'bersih', [-18, -26, 18, 10], () => { const beres = () => { (S.puing ||= {})[i] = 1; setNav(); save(); }; if (k == 'semak') return useTool('cangkul', () => { SND.play('petik'); burst(x, y, .5, 14, B.lime + 3); add('pakan', 2); beres(); }); if (k == 'batuan') return useTool('cangkul', () => { SND.play('till'); burst(x, y, .4, 14, B.stone + 3); add('batu', 2); beres(); }); if (!S.up.kapak) return toast(T(['Butuh kapak. Pinjam pada Bang Togar di Simpang Kenanga.', 'You need an axe. Ask Togar at Simpang Kenanga.']), 'kapak'); useTool('kapak', () => { SND.play('chop'); burst(x, y, .5, 16, B.wood + 3); add('kayu', 2); latih('kapak'); beres(); }); }, { spr: 'o_' + k }); };
 // ground taken by a real house, or by what still lies in the yard
-const navRumah = (c, n) => { const isi = (x0, y0, x1, y1) => { for (let y = y0; y < y1; y += .5) for (let x = x0; x < x1; x += .5) n[Math.floor((y - c.off) * 2) * c.N + Math.floor((x - c.off) * 2)] = 255; }; if (homeLv()) { isi(11, 11.4, 18.9, 17.1); isi(19.3, 12.9, 23.6, 17.05); } for (const [, x, y] of puingAda()) isi(x - .25, y - .25, x + .5, y + .5); };
+const navRumah = (c, n) => { const isi = (x0, y0, x1, y1) => { for (let y = y0; y < y1; y += .5) for (let x = x0; x < x1; x += .5) n[Math.floor((y - c.off) * 2) * c.N + Math.floor((x - c.off) * 2)] = 255; }; isi(19.9, 22.6, 20.8, 23.2); if (homeLv()) { isi(11, 11.4, 18.9, 17.1); isi(19.3, 12.9, 23.6, 17.05); } for (const [, x, y] of puingAda()) isi(x - .25, y - .25, x + .5, y + .5); };
 
 // ---------- what each step of the house means ----------
 const R16 = {

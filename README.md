@@ -98,6 +98,9 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/isi17.js` | Version 17 data: opening hours, ore tools, crops, legendary fish, other couples, blessings, the village review, six festivals |
 | `src/kerja17.js` | Shop hours, the mine and ice cave, tiredness, sickle, cheese and salted eggs, home shopping |
 | `src/cerita17.js` | Other couples and their weddings, blessings, the peddler, the three-year review, heart colours |
+| `src/isi18.js` | Version 18 data: sheep and wool, the three kids, bag levels, medal prizes, jewellery, juices, two animal festivals, village events |
+| `src/kerja18.js` | Shearing and spinning, births, kids who help, the store chest, the prize stall, storms, the animal contest and race |
+| `tools/isi18.mjs` | Art for version 18: sheep, kids, crops, items, spinning wheel, chest, stall |
 
 ## Change it
 
