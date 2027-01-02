@@ -2,6 +2,7 @@
 // Each room gives its picture, what blocks the way, where its owner stands (npc) and what can be used (o).
 import { Mesh, mat, hash, rng } from './render.mjs';
 import * as G from './models.mjs';
+import { GUA17 } from './isi17.mjs';
 import { petak } from './kebun.mjs';
 const { X } = G, PI = Math.PI, fl = Math.floor, fr = v => v - fl(v), C = ['red', 'gold', 'green', 'blue', 'violet', 'pink', 'cream', 'lime'];
 const papan = mat('wood', (p, n, [u, v]) => { const c = fl(v / .42); return (fr(v / .42) < .12 ? -1.4 : 0) + (hash(c, fl(u / 2.2 + c * .4)) - .5) * .9 + .1; });
@@ -121,4 +122,5 @@ Object.assign(RUANG, {
   swalayan(q = mulai(11.6, 8, ubin('white', 'cream', .6), din('green', 'white', .5, lajur('cream', 'white')))) { const M = q.M; for (let i = 0; i < 4; i++) { const x = .9 + i * 1.12; M.grp().box(x, .08, 0, x + 1.06, .8, 2.3, X.creamW, X.green); M.box(x + .08, .8, .2, x + .98, .83, 2.1, mat('blue', (p, n, [u, v]) => fr((u - v) / .8) < .16 ? ['white', 0] : ['blue', 1.9])); for (let z = 0; z < 3; z++) for (let j = 0; j < 4; j++) M.cyl([x + .2 + j * .22, .85, .3 + z * .6], [x + .2 + j * .22, .85, .62 + z * .6], .07, .05, mat(C[(i * 3 + j + z) % 7]), { u: 7 }); } q.B(.8, 0, 5.5, 1); lampu(q, [3, 1.6, 1, 2]);
     jendela(q, 6.6, 'green'); rak(q, 7.6, 10.9, 'roti', { h: 1.9, s: .36 }); lepasRak(q, 1.6, 2.6, 3.8, 'toples', { h: 1.5, n: 2 }); lepasRak(q, 1.6, 4.6, 3.8, 'campur', { h: 1.5, n: 2, c: 2 }); for (const [i, c] of ['lime', 'red', 'gold', 'roof'].entries()) at(M, 7.4 + (i % 2) * 1.1, 2.4 + (i >> 1) * .95, m => G.crate(m, c), 0, 1.25); q.B(6.8, 1.9, 9.1, 3.9); meja(q, 8, 5.2, 10.6, 5.9, X.creamW, X.green); kasir(q, 8.7, 5.55); at(M, 10.1, 5.55, m => { m.grp().box(-.25, -.2, 0, .25, .2, .3, X.weave); m.ell(0, 0, .34, .2, .16, .12, X.red); }, 0, 1, .86); pot(q, 11, 7.3, 'gold'); gantung(q, 4, 3.9); gantung(q, 9, 4.4); q.npc = [9.4, 4.8, 0]; q.o = { kasir: [9.4, 5.55, .9, 9.4, 6.7], kulkas: [3, .8, 1.2, 3, 1.7], rak: [3.5, 4.7, .9, 3.5, 6], segar: [8, 2.9, .5, 8, 4.4] }; return q; },
 });
+Object.assign(RUANG, GUA17(mulai, at, lampu));
 export function ruang(k) { const q = RUANG[k](); return { meshes: [q.M], blocks: q.bl, lights: q.M.lights, w: q.w, d: q.d, exit: q.exit, npc: q.npc, o: q.o, W: Math.ceil((206 + q.w * 16) / 2) * 2, H: Math.ceil((112 + (q.w + q.d) * 8) / 2) * 2 }; }

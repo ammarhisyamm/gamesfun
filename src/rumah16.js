@@ -3,9 +3,9 @@ const gubuk = () => homeLv() == 0, sudah16 = k => { if ((S.cerita16 ||= {})[k]) 
 BANGUN = { rumah1: [6000, 8, null, ['Rumah kayu', 'Wooden house'], ['Dapur, radio, dan kamar untuk Eyang', 'A kitchen, a radio and room for Eyang'], 'rumah'], ...BANGUN }; BANGUN.rumah2[2] = 'rumah1'; BANGUN.rumah2[3] = ['Kamar berdua', 'Room for two']; BANGUN.rumah2[4] = ['Lemari besar, pojok baca, dan sofa rotan', 'A big wardrobe, reading corner and rattan sofa']; BANGUN.rumah3[3] = ['Sayap keluarga', 'Family wing']; BANGUN.rumah3[4] = ['Ruang besar dengan alat tenun, cukup untuk keluarga', 'A large wing with a loom, enough for a family'];
 Object.assign(ACT, { timang: ['Timang', 'Rock the cradle'], bersih: ['Bersihkan', 'Clear'] });
 // until the house stands, Eyang spends the evening at Bu Ratna's
-const posOf = k => { const r = posOf0(k); return k == 'eyang' && r[4] == 'rumah' && gubuk() ? [r[0], 4.4, 5.6, 0, 'd_r_ratna'] : r; };
+const posOf = k => { const r = posOf0(k), lb = libur17(k, r); return lb ? lb : k == 'eyang' && r[4] == 'rumah' && gubuk() ? [r[0], 4.4, 5.6, 0, 'd_r_ratna'] : r; };
 function gubukThings() { const L = [{ x: 2, y: 2.3, a: [2.95, 2], l: 'sleep', b: [-34, -44, 40, 16], f: sleepAsk }, { x: 4.6, y: 7, a: [4.6, 6.8], l: 'exit', b: [-14, -14, 26, 16], f: () => door('lahan', ...DOOR.rumah.out) }, { x: 5.4, y: 4.1, a: near(room, 5.4, 5.2), l: 'eat', b: [-26, -34, 26, 12], f: eatWith }, { x: PETI()[0], y: PETI()[1], a: near(room, 5, 6), l: 'album', b: [-16, -18, 16, 10], f: () => { SND.play('tap'); album(); } }, { x: 4.4, y: .1, a: near(room, 4.4, 1.2), l: 'cal', b: [-12, -56, 12, -22], f: calendar }, { x: .7, y: 5.2, a: near(room, 1.5, 5.2), l: 'water', b: [-16, -36, 16, 6], f: pot }, { x: 3.37, y: .15, a: near(room, 3.4, 1.2), l: 'wear', b: [-9, -50, 9, -12], f: mirror }, { x: 2.5, y: 6.3, a: near(room, 2.9, 6.3), l: 'salat', b: [-20, -12, 20, 12], spr: 'o_sajadah', rata: 1, f: sajadah }];
-  if (catIn()) L.push({ x: 3.9, y: 2.9, a: null, l: 'pet', b: [-12, -18, 12, 6], cat: 1, f: () => petCat(3.9, 2.9) }); return L; }
+  if (catIn()) L.push({ x: 3.9, y: 2.9, a: null, l: 'pet', b: [-12, -18, 12, 6], cat: 1, f: () => mainKucing(3.9, 2.9) || petCat(3.9, 2.9) }); L.push(...vasThings()); return L; }
 const PETI = () => gubuk() ? [5.9, 6.2] : [8.2, 5.6];
 
 // ---------- clearing the yard ----------

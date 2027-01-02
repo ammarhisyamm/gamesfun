@@ -95,6 +95,9 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `tools/tempat14.mjs` | Models for the 14 new places and the kitchen |
 | `assets/sfx/`, `src/audio.js` | Sound effects and ambience (made with ElevenLabs), the live gamelan music, the player |
 | `src/game.js`, `audio.js`, `style.css` | The game, the live gamelan-style music, the interface |
+| `src/isi17.js` | Version 17 data: opening hours, ore tools, crops, legendary fish, other couples, blessings, the village review, six festivals |
+| `src/kerja17.js` | Shop hours, the mine and ice cave, tiredness, sickle, cheese and salted eggs, home shopping |
+| `src/cerita17.js` | Other couples and their weddings, blessings, the peddler, the three-year review, heart colours |
 
 ## Change it
 

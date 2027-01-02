@@ -2,6 +2,7 @@
 import { Mesh, mat, render, rng, hash } from './render.mjs';
 import { IKON14, DAPUR, MASAKAN14 } from './tempat14.mjs';
 import * as G from './models.mjs';
+import { CROPS17, IKON17, PROPS17 } from './isi17.mjs';
 import { angkot } from './jalan.mjs';
 import { botol } from './benda.mjs';
 import { rumahkaca, PL } from './kebun.mjs';
@@ -164,4 +165,5 @@ export const PROPS = {
   peti: [M => { M.grp().box(-.42, -.3, 0, .42, .3, .42, X.plankH, X.wood); M.box(-.46, -.34, .42, .46, .34, .5, X.wood); M.box(-.16, .3, .12, .16, .33, .32, X.gold); }, 32, 32, 22],
 };
 Object.assign(PROPS, DAPUR);
+Object.assign(PROPS, PROPS17); Object.assign(CROPS, CROPS17(bushy, vine)); Object.assign(ICONS, IKON17(dish, bowl, pouch));
 export const prop = k => { const [f, w, h, cy] = PROPS[k], M = new Mesh(); f(M); return render(M, { w, h, ox: w / 2, oy: cy, sres: 40, frame: false }); };

@@ -1,5 +1,6 @@
 // People and animals. Built from the same shapes, light and palette as the village,
 // then given hand-placed pixel faces. Local front is +y.
+import { TOKOH17 } from './isi17.mjs';
 import { Mesh, mat, render, VIEW, hash, R } from './render.mjs';
 import { X, kawung, parang, lurik } from './models.mjs';
 import { pal } from './palette.mjs';
@@ -45,6 +46,7 @@ export const CAST = {
 Object.assign(CAST, { akung: { skin: 'tan', hair: 'grey', style: 'short', hat: 'peci', top: m('blue', .1, lurik('blue', 'cream', .22)), skirt: m('green', -.5, kawung('green', .28)), len: .1, mustache: 1, old: 1, s: 1.03 }, // Grandpa, as he was
   sekark: { ...CAST.sekar, kid: 1, s: .76 }, bimak: { ...CAST.bima, kid: 1, s: .76 } }); // the player at seven
 Object.assign(CAST, { sekarb: { ...CAST.sekar, style: 'bob', pin: 'gold', hairpin: 0 }, sekarc: { ...CAST.sekar, style: 'braid', flower: 'cream', hairpin: 0 }, sekard: { ...CAST.sekar, style: 'hijab', hijab: m('cream', .1), hairpin: 0 }, bimab: { ...CAST.bima, style: 'short' }, bimac: { ...CAST.bima, style: 'quiff' }, bimad: { ...CAST.bima, style: 'short', hat: 'peci' } });
+Object.assign(CAST, TOKOH17(m, lurik, kawung));
 export const PEMAIN = /^(sekar|bima)[bcd]?$/;
 // pose: {w: walk phase -1..1, arm: 0..1 raise (work), t: tool}
 // SIZE: overall height next to doors. TALL: body stretch. HEAD: head size. HZ: where the head sits.
