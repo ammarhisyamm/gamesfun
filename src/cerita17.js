@@ -50,8 +50,8 @@ async function pagi17() {
   if (!pernah16('janji17')) return; const jatuh = (S.nilai?.lagi || TILIK) + 1; if (!S.nilai?.ok && S.day >= jatuh) return sidang17();
   if (S.day > 84 && S.day % 84 == 1 && !S.nilai?.ok) { await tamu('karto', JANJI17.tahun((S.day - 1) / 84)); const L = nilai17(); return card(T(['Catatan Pak Karto', 'Pak Karto’s notes']), T([`${L.filter(q => q.ok).length} dari ${L.length} sudah terpenuhi`, `${L.filter(q => q.ok).length} of ${L.length} fulfilled`]), 4200); }
   if (S.day > 84 && !S.undang17) for (const q of PASANG17) if (tingkat17(q) >= 3 && !kawin17(q.a) && senggang17(q) && S.day - S.pasangD[q.a] >= 6) { S.undang17 = { a: q.a, d: S.day + 2 }; return tamu(q.undang[0], [[...q.undang, 1]]); }
-  await pagi18(tamu); }
+  if (await pagi18(tamu)) return; if (await pagi19(tamu)) return; await pesanTelur19(tamu); }
 function pindah17() { if (S.v17) return; S.v17 = 1; if (S.spouse || S.nikah) S.restu = { id: S.spouse || S.nikah.id, st: 2 }; if (S.day > 168) S.nilai = { ok: 0, lagi: S.day + 83 }; if (S.up.palu) S.up.palu = 1; }
 
 // ---------- the colour of a heart tells how close you are ----------
-const WARNAHATI = [['dark', 2], ['violet', 3], ['blue', 5], ['green', 6], ['gold', 8], ['roof', 9], [null, 11]]; let hatiC = {}; const warnaHati = n => { const w = WARNAHATI.find(q => n < q[1])[0]; return w ? hatiC[w] ||= remap({ red: w, pink: w }) : null; }, ikonHati = n => paint(el('canvas', 'ic'), 'i_hati', warnaHati(n));
+const WARNAHATI = [['hair', 2], ['violet', 3], ['blue', 5], ['green', 6], ['gold', 8], ['roof', 9], [null, 11]]; let hatiC = {}; const warnaHati = n => { const w = WARNAHATI.find(q => n < q[1])[0]; return w ? hatiC[w] ||= remap({ red: w, pink: w }) : null; }, ikonHati = n => paint(el('canvas', 'ic'), 'i_hati', warnaHati(n));

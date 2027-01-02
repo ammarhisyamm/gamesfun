@@ -5,10 +5,11 @@ Object.assign(ACT, { salat: ['Salat', 'Pray'], berdiri: ['Berdiri', 'Stand up'] 
 const KURSI = {
   warung: [[1.95, 5, .42, 6], [4.05, 5, .42, 2], [6.75, 4, .42, 6], [8.85, 4, .42, 2]], roti: [[7.85, 4.6, .42, 6], [9.75, 4.6, .42, 2]], jamukota: [[6.2, 4.2, .42, 6], [8.2, 4.2, .42, 2]], buku: [[7.05, 4, .02, 6], [9.15, 4, .02, 2]],
   teater: [[4.44, 4.4, .48, 4], [3.42, 4.4, .48, 4]], pos: [[.55, 5.2, .46, 6], [.55, 4.6, .46, 6]], bank: [[8.68, 4.2, .48, 4], [9.36, 4.2, .48, 4]], pangkas: [[4.4, 1.55, .58, 4]], masjid: [[6.2, 4.4, 0, 4]],
-  rumahteh: [[6.5, 3.6, .02, 6], [8.7, 3.6, .02, 2], [2.1, 3.6, .02, 6], [4.3, 3.6, .02, 2]], pondok: [[7.2, 4.9, .02, 0], [8, 4.9, .02, 0]], klinik: [[2.2, 4.7, .48, 4], [3, 4.7, .48, 4]], r: [[3.35, 4.1, .02, 6], [5.45, 4.1, .02, 2]],
+  rumahteh: [[6.5, 3.6, .02, 6], [8.7, 3.6, .02, 2], [2.1, 3.6, .02, 6], [4.3, 3.6, .02, 2]], pondok: [[7.2, 4.9, .02, 0], [8, 4.9, .02, 0]], klinik: [[2.2, 4.7, .48, 4], [3, 4.7, .48, 4]],
   rumah: [[4.35, 4.1, .02, 6], [6.45, 4.1, .02, 2], [10.6, 2.75, .54, 0], [11.4, 2.75, .54, 0], [8.05, 4.4, .46, 6]],
-}, KASUR = { rumah: [1.45, 1.15, .66], klinik: [8.25, 4, .74], pondok: [7.65, 2.25, .66], r: [1.5, 1.25, .66] };
-const ruangKey = (T0 = KURSI) => !M.in ? null : M.k ? T0[M.k] ? M.k : M.k.startsWith('r_') ? 'r' : null : 'rumah';
+}, KASUR = { rumah: [1.45, 1.15, .66], klinik: [8.25, 4, .74], pondok: [7.65, 2.25, .66] };
+for (const k in ART.ruang) { const q = ART.ruang[k]; if (q.kursi) KURSI[k] = q.kursi; if (q.kasur) KASUR[k] = q.kasur; } // the houses bring their own chairs and beds
+const ruangKey = (T0 = KURSI) => !M.in ? null : M.k ? T0[M.k] ? M.k : null : 'rumah';
 const tinggi = (x, y) => { const g0 = zAt(M, ...near(M, x, y).slice(0, 2)) ?? 0; for (let h = g0 + .7; h > g0 + .16; h -= .03) { const X = Math.round((x - y) * 16 + M.OX), Y = Math.round((x + y) * 8 - h * ZS + M.OY), v = M.z[Y * M.W + X] / 22 - 1; if (Math.abs(v - h) < .05) return v; } return null; };
 const dipakai = (x, y, me) => me != P && P.ps && Math.hypot(P.ps.x - x, P.ps.y - y) < .55 || Object.values(npcs).some(n => n != me && n.sc == sceneN && n.ps && Math.hypot(n.ps.x - x, n.ps.y - y) < .55);
 // benches are [corner x, corner y, length]; round tables have four stools; the rest are single places
@@ -24,7 +25,7 @@ function kursiDi(x, y, me, jauh = M.in ? 3 : 1.9) { const L = M.in ? KURSI[ruang
 const DUDUK = { desa: ['Anak-anak tertawa jauh di sana. Bangkunya hangat.', 'Children laugh somewhere. The bench is warm.'], lahan: ['Bebek lewat, melirik, lalu lanjut lewat.', 'A duck passes, glances, and moves on.'], simpang: ['Orang lalu lalang. Ada yang melambai padamu.', 'People come and go. Someone waves at you.'], pantai: ['Ombak datang, ombak pulang. Kamu ikut bernapas pelan.', 'Waves come, waves go. You breathe along.'], candi: ['Bau kayu manis dan tanah basah.', 'The smell of cinnamon and wet earth.'], kota: ['Klakson, roda, tukang roti. Kota tidak pernah duduk.', 'Horns, wheels, a baker. The city never sits.'], gunung: ['Kabut turun pelan ke kebun teh.', 'Mist drifts down over the tea.'], dalam: ['Kakimu berterima kasih.', 'Your feet say thank you.'] };
 function duduk(x = P.x, y = P.y, o = {}) { bangkit(); const s = o.di || kursiDi(x, y, P) || { x: P.x, y: P.y, z: P.z || 0, d: P.d, p: 'l' }; P.path = []; queue = []; P.bk = [P.x, P.y]; P.ps = { ...s, t: 0, diam: o.diam }; P.x = s.x; P.y = s.y; P.z = s.z; P.d = s.d; P.mv = false; mark = null; SND.play('kayu', .4); }
 function bangkit() { if (!P.ps) return; const [x, y] = P.bk; P.ps = null; P.x = x; P.y = y; P.z = zAt(M, x, y) ?? 0; }
-const baring = k => { const [x, y, z] = KASUR[k]; duduk(0, 0, { di: { x, y, z, d: 6, p: 'k' }, diam: 1 }); };
+const baring = k => { const [x, y0, z] = KASUR[k], y = k == 'rumah' && homeLv() > 1 ? .95 : y0; duduk(0, 0, { di: { x, y, z, d: 6, p: 'k' }, diam: 1 }); };
 const makanDuduk = (x, y, ic) => { duduk(x, y); pop = { k: ic, n: 1, t: 1.8 }; setTimeout(() => P.ps && burst(P.x, P.y, 1.1, 5, B.gold + 3), 500); };
 // true while seated: the clock runs three times faster, a little rest does you good
 function diam(dt) { const s = P.ps; if (!s) return false; if (steer(0) || P.path.length || queue.length) { bangkit(); return false; } P.mv = false; s.t += dt; if (!s.diam) { S.time = Math.min(23.5 * 60, S.time + dt * 8); pulih17(dt * 1.6); }

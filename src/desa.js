@@ -39,7 +39,7 @@ const TEMPAT = [
   { id: 'rumah', at: [27, 50.4], n: ['Rumah Eyang', 'Eyang\u2019s house'], f: ['Tidur, ganti baju, dan simpan kenangan. Ambil telur di kandang.', 'Sleep, change clothes, keep your memories. Collect eggs from the coop.'], i: 'nasi' },
   { id: 'warung', at: [31.2, 22.8], n: ['Warung Bu Ratna', 'Bu Ratna\u2019s warung'], f: ['Beli bibit dan alat, jual hasil kebun.', 'Buy seeds and tools, sell your produce.'], i: 'b_kangkung' },
   { id: 'alun', at: [33.6, 28.6], n: ['Alun-alun', 'Village square'], f: ['Papan pesanan warga, bayarannya lebih tinggi. Pasar dan lomba juga di sini.', 'The request board pays more than the shop. Markets and contests happen here.'], i: 'surat' },
-  { id: 'pendopo', at: [17.4, 25], n: ['Pendopo', 'Pendopo'], f: ['Latihan gamelan dengan memukul gong. Hati Jaka dan Laras naik.', 'Strike the gong to practise gamelan. Jaka and Laras grow closer to you.'], i: 'gunungan' },
+  { id: 'pendopo', at: [17.4, 25], n: ['Pendopo', 'Pendopo'], f: ['Latihan gamelan dengan memukul gong. Jaka dan Laras jadi lebih akrab denganmu.', 'Strike the gong to practise gamelan. Jaka and Laras grow closer to you.'], i: 'gunungan' },
   { id: 'lumbung', at: [45.2, 46.2], n: ['Lumbung', 'Rice barn'], f: ['Giling 2 padi jadi beras yang lebih mahal.', 'Mill 2 rice into pricier milled rice.'], i: 'beras' },
   { id: 'dermaga', at: [54.6, 45.7], n: ['Dermaga sungai', 'River jetty'], f: ['Mancing ikan nila.', 'Fish for tilapia.'], i: 'ikan' },
   { id: 'batik', at: [46.4, 19.6], n: ['Rumah batik Laras', 'Laras\u2019s batik house'], f: ['Bikin selendang dari melati dan kerang.', 'Make shawls from jasmine and seashells.'], i: 'selendang', br: 1 },

@@ -101,6 +101,8 @@ All art is drawn by code, not collected from different sources. `tools/palette.m
 | `src/isi18.js` | Version 18 data: sheep and wool, the three kids, bag levels, medal prizes, jewellery, juices, two animal festivals, village events |
 | `src/kerja18.js` | Shearing and spinning, births, kids who help, the store chest, the prize stall, storms, the animal contest and race |
 | `tools/isi18.mjs` | Art for version 18: sheep, kids, crops, items, spinning wheel, chest, stall |
+| `tools/rumah19.mjs` | The seven homes of the villagers: floor plans with a kitchen, dining table, bedroom and a corner for their trade |
+| `src/pasangan19.js` | Heart colours for marriage candidates only, lines per colour, yard signs, fridges, the winter gift day, the egg order |
 
 ## Change it
 
